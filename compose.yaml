@@ -1,0 +1,78 @@
+name: reviewiq-foundation
+x-runtime: &runtime
+  build: ./backend
+  init: true
+  environment: &runtime-env
+    REVIEWIQ_REDIS_HOST: redis
+    HF_HOME: /var/cache/reviewiq/huggingface
+    HF_HUB_OFFLINE: "1"
+    TRANSFORMERS_OFFLINE: "1"
+    REVIEWIQ_LOCAL_MODELS_ONLY: "1"
+    OMP_NUM_THREADS: "2"
+    MKL_NUM_THREADS: "2"
+  volumes:
+    - model_cache:/var/cache/reviewiq
+  networks: [private]
+
+services:
+  api:
+    <<: *runtime
+    environment:
+      <<: *runtime-env
+      REVIEWIQ_POSTGRES_HOST: postgres
+      REVIEWIQ_POSTGRES_PASSWORD: ${REVIEWIQ_POSTGRES_PASSWORD:?Set REVIEWIQ_POSTGRES_PASSWORD in .env.phase1}
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health/ready', timeout=12).close()"]
+      interval: 10s
+      timeout: 13s
+      start_period: 20s
+      retries: 3
+  worker:
+    <<: *runtime
+    command: ["python", "-m", "app.worker", "run"]
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-m", "app.worker", "smoke"]
+      interval: 30s
+      timeout: 24s
+      start_period: 10s
+      retries: 3
+  postgres:
+    image: pgvector/pgvector:0.8.0-pg16
+    environment:
+      POSTGRES_DB: reviewiq
+      POSTGRES_USER: reviewiq
+      POSTGRES_PASSWORD: ${REVIEWIQ_POSTGRES_PASSWORD:?Set REVIEWIQ_POSTGRES_PASSWORD in .env.phase1}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/init-vector.sql:/docker-entrypoint-initdb.d/01-vector.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U reviewiq -d reviewiq && psql -U reviewiq -d reviewiq -Atqc \"SELECT extname FROM pg_extension WHERE extname='vector'\" | grep -qx vector"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks: [private]
+  redis:
+    image: redis:7.4.2-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks: [private]
+
+networks:
+  private:
+    internal: ${REVIEWIQ_NETWORK_INTERNAL:-false}
+
+volumes:
+  postgres_data:
+  redis_data:
+  model_cache:

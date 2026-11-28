@@ -1,0 +1,151 @@
+import json
+import logging
+import re
+from collections.abc import AsyncIterator, Awaitable, Callable
+from contextlib import asynccontextmanager
+from datetime import datetime, timezone
+from time import perf_counter
+from typing import Literal
+from uuid import uuid4
+
+import psycopg
+from fastapi import FastAPI, Request, Response
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from pydantic import BaseModel, ValidationError
+from redis import Redis
+from redis.exceptions import RedisError
+from starlette.exceptions import HTTPException
+
+from app.settings import QueueSettings, Settings
+
+logger = logging.getLogger("uvicorn.error")
+ID_PATTERN = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}")
+
+
+class Health(BaseModel):
+    status: Literal["ok", "unavailable"]
+    checks: dict[str, Literal["ok", "unavailable"]] | None = None
+
+
+class Error(BaseModel):
+    code: str
+    request_id: str
+
+
+def queue_connection(settings: QueueSettings) -> Redis:
+    return Redis(
+        host=settings.redis_host,
+        port=settings.redis_port,
+        socket_connect_timeout=settings.check_timeout_seconds,
+        socket_timeout=settings.check_timeout_seconds,
+    )
+
+
+def postgres_ready(settings: Settings) -> bool:
+    timeout = settings.check_timeout_seconds
+    try:
+        with psycopg.connect(
+            host=settings.postgres_host,
+            port=settings.postgres_port,
+            user=settings.postgres_user,
+            dbname=settings.postgres_db,
+            password=settings.postgres_password.get_secret_value(),
+            connect_timeout=timeout,
+            options=f"-c statement_timeout={timeout * 1000}",
+        ) as conn:
+            row = conn.execute(
+                "SELECT EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'vector')"
+            ).fetchone()
+            return row is not None and row[0] is True
+    except (psycopg.Error, OSError):
+        return False
+
+
+def redis_ready(settings: QueueSettings) -> bool:
+    try:
+        with queue_connection(settings) as client:
+            return client.ping() is True
+    except (RedisError, OSError):
+        return False
+
+
+def safe_id(value: str | None, fallback: str) -> str:
+    return value if value is not None and ID_PATTERN.fullmatch(value) else fallback
+
+
+def error_response(request: Request, status: int, code: str) -> JSONResponse:
+    error = Error(code=code, request_id=request.state.request_id)
+    return JSONResponse(status_code=status, content=error.model_dump())
+
+
+def create_app(settings: Settings | None = None) -> FastAPI:
+    @asynccontextmanager
+    async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+        try:
+            app.state.settings = settings if settings is not None else Settings()
+        except ValidationError as exc:
+            fields = sorted({str(error["loc"][0]) for error in exc.errors() if error["loc"]})
+            raise RuntimeError(f"Invalid ReviewIQ configuration: {', '.join(fields)}") from None
+        yield
+
+    app = FastAPI(title="ReviewIQ", version="0.1.0", lifespan=lifespan)
+
+    @app.middleware("http")
+    async def request_context(
+        request: Request, call_next: Callable[[Request], Awaitable[Response]]
+    ) -> Response:
+        start = perf_counter()
+        request_id = safe_id(request.headers.get("X-Request-ID"), uuid4().hex)
+        correlation_id = safe_id(request.headers.get("X-Correlation-ID"), request_id)
+        request.state.request_id = request_id
+        try:
+            response = await call_next(request)
+        except Exception:
+            response = error_response(request, 500, "internal_error")
+        response.headers["X-Request-ID"] = request_id
+        response.headers["X-Correlation-ID"] = correlation_id
+        logger.info(
+            "%s",
+            json.dumps(
+                {
+                    "event": "http_request",
+                    "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+                    "service": "api",
+                    "request_id": request_id,
+                    "correlation_id": correlation_id,
+                    "status": response.status_code,
+                    "duration_ms": round((perf_counter() - start) * 1000, 2),
+                }
+            ),
+        )
+        return response
+
+    @app.exception_handler(HTTPException)
+    async def http_error(request: Request, exc: HTTPException) -> JSONResponse:
+        response = error_response(request, exc.status_code, f"http_{exc.status_code}")
+        if exc.headers:
+            response.headers.update(exc.headers)
+        return response
+
+    @app.exception_handler(RequestValidationError)
+    async def invalid_request(request: Request, exc: RequestValidationError) -> JSONResponse:
+        return error_response(request, 422, "invalid_request")
+
+    @app.get("/health/live", response_model_exclude_none=True)
+    def live() -> Health:
+        return Health(status="ok")
+
+    @app.get("/health/ready", responses={503: {"model": Health}})
+    def ready(request: Request, response: Response) -> Health:
+        config: Settings = request.app.state.settings
+        checks: dict[str, Literal["ok", "unavailable"]] = {
+            "postgres": "ok" if postgres_ready(config) else "unavailable",
+            "redis": "ok" if redis_ready(config) else "unavailable",
+        }
+        if "unavailable" in checks.values():
+            response.status_code = 503
+            return Health(status="unavailable", checks=checks)
+        return Health(status="ok", checks=checks)
+
+    return app
