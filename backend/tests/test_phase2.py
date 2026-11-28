@@ -103,7 +103,7 @@ def live_config(monkeypatch: pytest.MonkeyPatch) -> Iterator[Settings]:
 
 def test_migration_seed_and_lineage(live_config: Settings) -> None:
     cfg = Config(str(Path(__file__).resolve().parents[1] / "alembic.ini"))
-    command.upgrade(cfg, "head")
+    command.upgrade(cfg, "0001_core")
     engine = make_engine(live_config)
     try:
         schema = inspect(engine)
@@ -155,14 +155,14 @@ def test_migration_seed_and_lineage(live_config: Settings) -> None:
                 db.rollback()
         command.downgrade(cfg, "base")
         assert set(inspect(engine).get_table_names()) == {"alembic_version"}
-        command.upgrade(cfg, "head")
+        command.upgrade(cfg, "0001_core")
         assert "model_runs" in inspect(engine).get_table_names()
     finally:
         engine.dispose()
 
 
 def test_live_auth_catalog_and_audit(live_config: Settings) -> None:
-    command.upgrade(Config(str(Path(__file__).resolve().parents[1] / "alembic.ini")), "head")
+    command.upgrade(Config(str(Path(__file__).resolve().parents[1] / "alembic.ini")), "0001_core")
     engine = make_engine(live_config)
     passwords = {role: token_hex(16) for role in ("admin", "analyst", "support")}
     host = f"audit-{uuid4().hex}"

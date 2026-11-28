@@ -5,8 +5,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 UV_PYTHON_DOWNLOADS=never
 COPY pyproject.toml uv.lock ./
 RUN uv sync --locked --no-dev --no-install-project \
     && useradd --create-home --uid 10001 reviewiq \
-    && mkdir -p /var/cache/reviewiq/huggingface \
-    && chown -R reviewiq:reviewiq /var/cache/reviewiq
+    && mkdir -p /var/cache/reviewiq/huggingface /var/lib/reviewiq/uploads \
+    && chown -R reviewiq:reviewiq /var/cache/reviewiq /var/lib/reviewiq \
+    && chmod 700 /var/lib/reviewiq/uploads
 COPY app ./app
 COPY alembic.ini ./
 COPY migrations ./migrations

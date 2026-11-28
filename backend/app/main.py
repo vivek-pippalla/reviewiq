@@ -16,13 +16,40 @@ from pydantic import BaseModel, ValidationError
 from redis import Redis
 from redis.exceptions import RedisError
 from starlette.exceptions import HTTPException
+from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from app.db import make_engine
+from app.ingestion_api import router as ingestion_router
+from app.ingestion_csv import MAX_BYTES, CsvProblem
 from app.routes import router
 from app.settings import QueueSettings, Settings
 
 logger = logging.getLogger("uvicorn.error")
 ID_PATTERN = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}")
+
+
+class UploadBodyLimit:
+    def __init__(self, app: ASGIApp) -> None:
+        self.app = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] != "http" or scope["path"].rstrip("/") not in {
+            "/api/v1/ingestions/reviews",
+            "/api/v1/ingestions/tickets",
+        }:
+            await self.app(scope, receive, send)
+            return
+        seen = 0
+
+        async def bounded_receive() -> Message:
+            nonlocal seen
+            message = await receive()
+            seen += len(message.get("body", b""))
+            if seen > MAX_BYTES + 65_536:
+                raise HTTPException(413)
+            return message
+
+        await self.app(scope, bounded_receive, send)
 
 
 class Health(BaseModel):
@@ -99,7 +126,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             engine.dispose()
 
     app = FastAPI(title="ReviewIQ", version="0.1.0", lifespan=lifespan)
+    app.add_middleware(UploadBodyLimit)
     app.include_router(router)
+    app.include_router(ingestion_router)
+
+    @app.exception_handler(CsvProblem)
+    async def ingestion_error(request: Request, exc: CsvProblem) -> JSONResponse:
+        return error_response(request, exc.status, exc.code)
 
     @app.middleware("http")
     async def request_context(

@@ -302,3 +302,6 @@ temp/
 /TESTING.md
 /TEST_REPORT.md
 /docs/
+/uploads/
+/backend/uploads/
+/scripts/validate_phase3.cmd

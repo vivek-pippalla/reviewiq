@@ -1,0 +1,7 @@
+external_review_id,product_external_id,review_text,rating,reviewed_at
+r1,phase3-product,"  Clear audio.  ",5,2026-11-28T12:00:00+05:30
+r1,phase3-product,"  Clear audio.  ",5,2026-11-28T06:30:00Z
+r1,phase3-product,Changed content,1,2026-11-28T06:30:00Z
+r2,phase3-product,Rating outside range,9,
+r3,phase3-later,Unknown product initially,4,
+r4,phase3-product,Another valid review,4,

@@ -4,6 +4,9 @@ x-runtime: &runtime
   init: true
   environment: &runtime-env
     REVIEWIQ_REDIS_HOST: redis
+    REVIEWIQ_POSTGRES_HOST: postgres
+    REVIEWIQ_POSTGRES_PASSWORD: ${REVIEWIQ_POSTGRES_PASSWORD:?Set REVIEWIQ_POSTGRES_PASSWORD in .env.phase1}
+    REVIEWIQ_UPLOAD_DIR: /var/lib/reviewiq/uploads
     HF_HOME: /var/cache/reviewiq/huggingface
     HF_HUB_OFFLINE: "1"
     TRANSFORMERS_OFFLINE: "1"
@@ -12,6 +15,7 @@ x-runtime: &runtime
     MKL_NUM_THREADS: "2"
   volumes:
     - model_cache:/var/cache/reviewiq
+    - upload_data:/var/lib/reviewiq/uploads
   networks: [private]
 
 services:
@@ -19,9 +23,7 @@ services:
     <<: *runtime
     environment:
       <<: *runtime-env
-      REVIEWIQ_POSTGRES_HOST: postgres
       REVIEWIQ_JWT_SECRET: ${REVIEWIQ_JWT_SECRET:-}
-      REVIEWIQ_POSTGRES_PASSWORD: ${REVIEWIQ_POSTGRES_PASSWORD:?Set REVIEWIQ_POSTGRES_PASSWORD in .env.phase1}
     ports:
       - "127.0.0.1:8000:8000"
     healthcheck:
@@ -77,3 +79,4 @@ volumes:
   postgres_data:
   redis_data:
   model_cache:
+  upload_data:

@@ -4,17 +4,44 @@ from time import monotonic, sleep
 from pydantic import ValidationError
 from rq import Queue, Worker
 
+from app.db import make_engine
+from app.ingestion_dispatch import reconcile
 from app.main import queue_connection
-from app.settings import QueueSettings
+from app.settings import QueueSettings, Settings
 
 
 def ping() -> str:
     return "pong"
 
 
+def run_worker(queue: Queue, settings: Settings) -> None:
+    engine = make_engine(settings)
+
+    class IngestionWorker(Worker):
+        @property
+        def dequeue_timeout(self) -> int:
+            return 5
+
+        def run_maintenance_tasks(self) -> None:
+            super().run_maintenance_tasks()  # type: ignore[no-untyped-call]
+            try:
+                reconcile(engine, queue)
+            finally:
+                # Never leave inherited live PostgreSQL sockets for an RQ fork.
+                engine.dispose()
+
+    worker = IngestionWorker(
+        [queue],
+        connection=queue.connection,
+        maintenance_interval=5,
+        log_job_description=False,
+    )
+    worker.work()
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["run", "smoke"])
+    parser.add_argument("command", choices=["run", "smoke", "reconcile"])
     args = parser.parse_args()
     try:
         settings = QueueSettings()
@@ -22,8 +49,19 @@ def main() -> None:
         raise SystemExit("Invalid ReviewIQ queue configuration") from None
     with queue_connection(settings) as connection:
         queue = Queue(settings.queue_name, connection=connection, default_timeout=15)
-        if args.command == "run":
-            Worker([queue], connection=connection).work()
+        if args.command in {"run", "reconcile"}:
+            try:
+                db_settings = Settings()
+            except ValidationError:
+                raise SystemExit("Invalid ReviewIQ worker database configuration") from None
+            if args.command == "run":
+                run_worker(queue, db_settings)
+            else:
+                engine = make_engine(db_settings)
+                try:
+                    reconcile(engine, queue)
+                finally:
+                    engine.dispose()
             return
         job = queue.enqueue("app.worker.ping", result_ttl=30, failure_ttl=30)
         deadline = monotonic() + 20

@@ -1,3 +1,4 @@
+from pathlib import Path
 from typing import Annotated
 
 from pydantic import Field, SecretStr, StringConstraints, field_validator
@@ -25,6 +26,8 @@ class Settings(QueueSettings):
     postgres_password: SecretStr
     jwt_secret: SecretStr | None = None
     jwt_ttl_seconds: Annotated[int, Field(ge=60, le=1800)] = 900
+    upload_dir: Path = Path("uploads")
+    csv_allow_bom: bool = True
 
     @field_validator("jwt_secret")
     @classmethod
