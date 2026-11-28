@@ -23,6 +23,19 @@ class Settings(QueueSettings):
     postgres_user: Identifier = "reviewiq"
     postgres_db: Identifier = "reviewiq"
     postgres_password: SecretStr
+    jwt_secret: SecretStr | None = None
+    jwt_ttl_seconds: Annotated[int, Field(ge=60, le=1800)] = 900
+
+    @field_validator("jwt_secret")
+    @classmethod
+    def require_signing_key(cls, value: SecretStr | None) -> SecretStr | None:
+        if value is not None:
+            key = value.get_secret_value()
+            if key == "":
+                return None
+            if len(key.encode()) < 32 or not key.strip():
+                raise ValueError("Supply an independent signing key of at least 32 bytes")
+        return value
 
     @field_validator("postgres_password")
     @classmethod

@@ -8,6 +8,8 @@ RUN uv sync --locked --no-dev --no-install-project \
     && mkdir -p /var/cache/reviewiq/huggingface \
     && chown -R reviewiq:reviewiq /var/cache/reviewiq
 COPY app ./app
+COPY alembic.ini ./
+COPY migrations ./migrations
 ENV PATH="/srv/reviewiq/.venv/bin:$PATH"
 USER reviewiq
 CMD ["uvicorn", "app.main:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--no-access-log", "--log-config", "app/logging.json"]

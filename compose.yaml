@@ -20,6 +20,7 @@ services:
     environment:
       <<: *runtime-env
       REVIEWIQ_POSTGRES_HOST: postgres
+      REVIEWIQ_JWT_SECRET: ${REVIEWIQ_JWT_SECRET:-}
       REVIEWIQ_POSTGRES_PASSWORD: ${REVIEWIQ_POSTGRES_PASSWORD:?Set REVIEWIQ_POSTGRES_PASSWORD in .env.phase1}
     ports:
       - "127.0.0.1:8000:8000"

@@ -3,11 +3,15 @@ name = "reviewiq-foundation"
 version = "0.1.0"
 requires-python = ">=3.10,<3.13"
 dependencies = [
+    "alembic==1.16.2",
+    "argon2-cffi==25.1.0",
     "fastapi==0.115.12",
     "pydantic-settings==2.9.1",
     "psycopg[binary]==3.2.9",
+    "PyJWT==2.10.1",
     "redis==5.2.1",
     "rq==2.3.3",
+    "SQLAlchemy==2.0.41",
     "uvicorn==0.34.3",
 ]
 

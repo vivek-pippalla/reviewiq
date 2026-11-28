@@ -17,6 +17,8 @@ from redis import Redis
 from redis.exceptions import RedisError
 from starlette.exceptions import HTTPException
 
+from app.db import make_engine
+from app.routes import router
 from app.settings import QueueSettings, Settings
 
 logger = logging.getLogger("uvicorn.error")
@@ -87,9 +89,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         except ValidationError as exc:
             fields = sorted({str(error["loc"][0]) for error in exc.errors() if error["loc"]})
             raise RuntimeError(f"Invalid ReviewIQ configuration: {', '.join(fields)}") from None
-        yield
+        engine = make_engine(app.state.settings)
+        app.state.engine = engine
+        try:
+            with queue_connection(app.state.settings) as redis:
+                app.state.login_redis = redis
+                yield
+        finally:
+            engine.dispose()
 
     app = FastAPI(title="ReviewIQ", version="0.1.0", lifespan=lifespan)
+    app.include_router(router)
 
     @app.middleware("http")
     async def request_context(
