@@ -1,6 +1,8 @@
 name: reviewiq-foundation
 x-runtime: &runtime
-  build: ./backend
+  build:
+    context: ./backend
+    target: api
   init: true
   environment: &runtime-env
     REVIEWIQ_REDIS_HOST: redis
@@ -24,6 +26,12 @@ services:
     environment:
       <<: *runtime-env
       REVIEWIQ_JWT_SECRET: ${REVIEWIQ_JWT_SECRET:-}
+      HF_HOME: /models/huggingface
+      REVIEWIQ_OLLAMA_URL: ${REVIEWIQ_OLLAMA_URL:-http://host.docker.internal:11434}
+    volumes:
+      - model_cache:/var/cache/reviewiq
+      - upload_data:/var/lib/reviewiq/uploads
+      - ${REVIEWIQ_HF_CACHE:-${USERPROFILE}/.cache/huggingface}:/models/huggingface:ro
     ports:
       - "127.0.0.1:8000:8000"
     healthcheck:
@@ -34,9 +42,35 @@ services:
       retries: 3
   worker:
     <<: *runtime
+    build:
+      context: ./backend
+      target: nlp-worker
+    environment:
+      <<: *runtime-env
+      REVIEWIQ_NLP_ENABLED: "true"
+      REVIEWIQ_SUMMARY_FLAN_ENABLED: ${REVIEWIQ_SUMMARY_FLAN_ENABLED:-true}
+      PYTHONPATH: /srv/reviewiq:/srv/nlp
+      REVIEWIQ_BILSTM_MODEL_PATH: /models/best_model.keras
+      REVIEWIQ_BILSTM_TOKENIZER_PATH: /models/tokenizer.pkl
+      REVIEWIQ_SPACY_MODEL: /models/spacy
+      HF_HOME: /models/huggingface
+      REVIEWIQ_OLLAMA_URL: ${REVIEWIQ_OLLAMA_URL:-http://host.docker.internal:11434}
+    volumes:
+      - model_cache:/var/cache/reviewiq
+      - upload_data:/var/lib/reviewiq/uploads
+      - ./best_model.keras:/models/best_model.keras:ro
+      - ./tokenizer.pkl:/models/tokenizer.pkl:ro
+      - ${REVIEWIQ_HF_CACHE:-${USERPROFILE}/.cache/huggingface}:/models/huggingface:ro
+      - ${REVIEWIQ_SPACY_PATH:-${USERPROFILE}/miniconda3/envs/project/Lib/site-packages/en_core_web_sm/en_core_web_sm-3.8.0}:/models/spacy:ro
+      - ./summary_component.py:/srv/nlp/summary_component.py:ro
+      - ./absa_component.py:/srv/nlp/absa_component.py:ro
+      - ./absa.py:/srv/nlp/absa.py:ro
+      - ./nlp_runtime.py:/srv/nlp/nlp_runtime.py:ro
     command: ["python", "-m", "app.worker", "run"]
     depends_on:
       redis:
+        condition: service_healthy
+      postgres:
         condition: service_healthy
     healthcheck:
       test: ["CMD", "python", "-m", "app.worker", "smoke"]

@@ -1,4 +1,6 @@
 import argparse
+from importlib.util import find_spec
+from pathlib import Path
 from time import monotonic, sleep
 
 from pydantic import ValidationError
@@ -15,6 +17,23 @@ def ping() -> str:
 
 
 def run_worker(queue: Queue, settings: Settings) -> None:
+    if settings.nlp_enabled:
+        # Check availability without importing TensorFlow or opening model files before fork.
+        for module in (
+            "tensorflow",
+            "torch",
+            "transformers",
+            "spacy",
+            "sentencepiece",
+            "summary_component",
+            "absa_component",
+            "nlp_runtime",
+        ):
+            if find_spec(module) is None:
+                raise RuntimeError("nlp_worker_dependency_missing")
+        for path in (settings.bilstm_model_path, settings.bilstm_tokenizer_path):
+            if path is None or not Path(path).is_file():
+                raise RuntimeError("nlp_worker_artifact_missing")
     engine = make_engine(settings)
 
     class IngestionWorker(Worker):
@@ -25,7 +44,7 @@ def run_worker(queue: Queue, settings: Settings) -> None:
         def run_maintenance_tasks(self) -> None:
             super().run_maintenance_tasks()  # type: ignore[no-untyped-call]
             try:
-                reconcile(engine, queue)
+                reconcile(engine, queue, include_nlp=settings.nlp_enabled)
             finally:
                 # Never leave inherited live PostgreSQL sockets for an RQ fork.
                 engine.dispose()
@@ -59,7 +78,7 @@ def main() -> None:
             else:
                 engine = make_engine(db_settings)
                 try:
-                    reconcile(engine, queue)
+                    reconcile(engine, queue, include_nlp=db_settings.nlp_enabled)
                 finally:
                     engine.dispose()
             return

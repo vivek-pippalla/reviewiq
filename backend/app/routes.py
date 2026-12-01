@@ -21,6 +21,7 @@ from app.schemas import (
     UserView,
 )
 from app.security import issue_token, token_subject
+from app.sentiment import OverallSentimentService
 from app.services import authenticate, create_product, require_admin, update_product
 from app.settings import Settings
 
@@ -74,6 +75,17 @@ Authenticated = Annotated[User, Depends(current_user)]
 
 def admin_user(user: Authenticated) -> User:
     return require_admin(user)
+
+
+def get_sentiment_service(request: Request) -> OverallSentimentService:
+    """FastAPI dependency returning the lazily initialized `OverallSentimentService`."""
+    service = getattr(request.app.state, "sentiment_service", None)
+    if isinstance(service, OverallSentimentService):
+        return service
+    settings: Settings = request.app.state.settings
+    service = OverallSentimentService.from_settings(settings)
+    request.app.state.sentiment_service = service
+    return service
 
 
 Admin = Annotated[User, Depends(admin_user)]

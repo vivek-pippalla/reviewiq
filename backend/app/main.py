@@ -19,9 +19,13 @@ from starlette.exceptions import HTTPException
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from app.db import make_engine
+from app.document_api import router as document_router
+from app.enrichment_api import router as enrichment_router
 from app.ingestion_api import router as ingestion_router
 from app.ingestion_csv import MAX_BYTES, CsvProblem
+from app.knowledge import router as knowledge_router
 from app.routes import router
+from app.sentiment import OverallSentimentService
 from app.settings import QueueSettings, Settings
 
 logger = logging.getLogger("uvicorn.error")
@@ -36,6 +40,7 @@ class UploadBodyLimit:
         if scope["type"] != "http" or scope["path"].rstrip("/") not in {
             "/api/v1/ingestions/reviews",
             "/api/v1/ingestions/tickets",
+            "/api/v1/documents",
         }:
             await self.app(scope, receive, send)
             return
@@ -118,6 +123,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             raise RuntimeError(f"Invalid ReviewIQ configuration: {', '.join(fields)}") from None
         engine = make_engine(app.state.settings)
         app.state.engine = engine
+        app.state.sentiment_service = OverallSentimentService.from_settings(app.state.settings)
         try:
             with queue_connection(app.state.settings) as redis:
                 app.state.login_redis = redis
@@ -129,6 +135,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.add_middleware(UploadBodyLimit)
     app.include_router(router)
     app.include_router(ingestion_router)
+    app.include_router(enrichment_router)
+    app.include_router(document_router)
+    app.include_router(knowledge_router)
 
     @app.exception_handler(CsvProblem)
     async def ingestion_error(request: Request, exc: CsvProblem) -> JSONResponse:

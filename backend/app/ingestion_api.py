@@ -289,8 +289,46 @@ def retry_job(
     job = one(db, "SELECT * FROM ingestion_jobs WHERE id=:id FOR UPDATE", id=job_id)
     if job is None:
         raise HTTPException(404)
+    if job["kind"] == "enrichment":
+        from app.enrichment import request_enrichment
+
+        if job["state"] not in {"failed", "partial", "succeeded"} or (
+            data.mode == "failed_only" and job["state"] == "succeeded"
+        ):
+            raise CsvProblem("retry_not_eligible", 409)
+        pipeline = data.pipeline_version or job["pipeline_version"]
+        if data.mode == "failed_only" and pipeline != job["pipeline_version"]:
+            raise CsvProblem("retry_pipeline_mismatch")
+        if not pipeline.strip() or len(pipeline) > 200:
+            raise CsvProblem("invalid_pipeline_version")
+        child = request_enrichment(
+            db,
+            job["review_id"],
+            pipeline,
+            user.id,
+            request.state.request_id,
+            force=True,
+            parent=job_id if data.mode == "failed_only" else None,
+        )
+        db.commit()
+        return accept(response, child["id"], child["state"])
     if data.mode != "failed_only" or data.pipeline_version is not None:
         raise CsvProblem("reprocessing_unavailable")
+    if job["kind"] == "documents":
+        if job["state"] != "failed":
+            raise CsvProblem("retry_not_eligible", 409)
+        audit_job(db, job, "ingestion.manual_retry", user.id, request.state.request_id)
+        db.execute(
+            text("""UPDATE ingestion_jobs SET state='queued',attempt_in_cycle=0,
+            ended_at=NULL,last_error_code=NULL,dispatch_at=now() WHERE id=:id"""),
+            {"id": job_id},
+        )
+        db.execute(
+            text("UPDATE documents SET status='queued' WHERE ingestion_job_id=:id"), {"id": job_id}
+        )
+        db.commit()
+        dispatch(request, job_id)
+        return accept(response, job_id, "queued")
     if job["kind"] not in {"reviews_csv", "tickets_csv"} or not (
         job["state"] == "failed" or (job["state"] == "partial" and job["rejected_count"] > 0)
     ):

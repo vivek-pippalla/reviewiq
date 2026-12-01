@@ -19,6 +19,7 @@ class QueueSettings(BaseSettings):
 
 
 class Settings(QueueSettings):
+    nlp_enabled: bool = False
     postgres_host: Host = "localhost"
     postgres_port: Port = 5432
     postgres_user: Identifier = "reviewiq"
@@ -28,6 +29,18 @@ class Settings(QueueSettings):
     jwt_ttl_seconds: Annotated[int, Field(ge=60, le=1800)] = 900
     upload_dir: Path = Path("uploads")
     csv_allow_bom: bool = True
+    bilstm_model_path: Path | None = None
+    bilstm_tokenizer_path: Path | None = None
+    bilstm_expected_model_sha256: str = (
+        "eebc71150f98e0d7384004e0f5bf2be7bede584f2418931a256c7a3ba2d70e54"
+    )
+    bilstm_expected_tokenizer_sha256: str = (
+        "87f8d24de055975081c427a2d298914fb3727abc702145627720d163efa190aa"
+    )
+    bilstm_max_length: Annotated[int, Field(ge=1, le=2048)] = 320
+    bilstm_positive_threshold: Annotated[float, Field(gt=0.0, lt=1.0)] = 0.5
+    bilstm_mixed_minority_share: Annotated[float, Field(gt=0.0, le=0.5)] = 0.35
+    bilstm_cpu_threads: Annotated[int, Field(ge=1, le=16)] = 2
 
     @field_validator("jwt_secret")
     @classmethod

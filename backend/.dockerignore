@@ -2,6 +2,7 @@
 !Dockerfile
 !pyproject.toml
 !uv.lock
+!requirements-nlp.txt
 !app/
 !app/**
 app/**/__pycache__/

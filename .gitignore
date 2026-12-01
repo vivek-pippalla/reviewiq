@@ -288,7 +288,6 @@ temp/
 /tests/test_absa_*.py
 
 # Private development, governance and engineering documentation.
-/AGENTS.md
 /API.md
 /DATABASE.md
 /ARCHITECTURE.md
@@ -301,7 +300,22 @@ temp/
 /PHASE_STATUS.md
 /TESTING.md
 /TEST_REPORT.md
-/docs/
 /uploads/
 /backend/uploads/
 /scripts/validate_phase3.cmd
+/summary_component.py
+/tests/test_summary_component.py
+/scripts/validate_phase4a.cmd
+/absa_component.py
+/tests/test_nlp_providers.py
+/scripts/verify_nlp_runtime.py
+/nlp_runtime.py
+/nlp.ruff.toml
+/scripts/provision_phase4a.py
+/scripts/verify_phase4a_acceptance.py
+
+# Local review datasets and generated root comparison output
+/data/
+/results.json
+/local_archive/
+/docs/

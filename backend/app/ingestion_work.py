@@ -27,7 +27,7 @@ def claim(engine: Engine, job_id: UUID, token: UUID) -> bool:
               lease_until=clock_timestamp() + :lease * interval '1 second',
               started_at=COALESCE(started_at, now()), ended_at=NULL, last_error_code=NULL
             WHERE id=:id AND state='queued' AND attempt_in_cycle<3
-              AND kind IN ('reviews_csv','tickets_csv') RETURNING *
+              AND kind IN ('reviews_csv','tickets_csv','documents') RETURNING *
         """,
             id=job_id,
             token=token,
