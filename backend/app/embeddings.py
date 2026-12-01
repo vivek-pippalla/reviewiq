@@ -22,11 +22,12 @@ def validate_embedding(vector: list[float]) -> list[float]:
 
 @lru_cache(maxsize=1)
 def _load(process_id: int) -> tuple[Any, Any]:
-    from transformers import AutoModel, AutoTokenizer  # type: ignore[import-not-found]
+    from transformers import AutoModel, AutoTokenizer
 
+    # Transformers leaves this factory untyped; suppress only its call.
     tokenizer = AutoTokenizer.from_pretrained(
         MODEL_ID, revision=REVISION, local_files_only=True, trust_remote_code=False
-    )
+    )  # type: ignore[no-untyped-call]
     model = (
         AutoModel.from_pretrained(
             MODEL_ID, revision=REVISION, local_files_only=True, trust_remote_code=False
