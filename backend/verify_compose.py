@@ -32,8 +32,11 @@ def wait_health(route: str, expected: int, dependency: str | None = None) -> Non
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--env-file", default=".env.phase1")
+    parser.add_argument("--compose-override", action="append", default=[])
     args = parser.parse_args()
     compose = ["docker", "compose", "--env-file", args.env_file, "-f", "compose.yaml"]
+    for override in args.compose_override:
+        compose.extend(("-f", override))
 
     def run(*command: str) -> None:
         subprocess.run([*compose, *command], check=True, timeout=90)

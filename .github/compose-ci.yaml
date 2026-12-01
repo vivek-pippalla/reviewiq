@@ -1,0 +1,5 @@
+services:
+  worker:
+    environment:
+      REVIEWIQ_NLP_ENABLED: "false"
+    volumes: !override []

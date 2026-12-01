@@ -47,7 +47,7 @@ services:
       target: nlp-worker
     environment:
       <<: *runtime-env
-      REVIEWIQ_NLP_ENABLED: "true"
+      REVIEWIQ_NLP_ENABLED: ${REVIEWIQ_NLP_ENABLED:-true}
       REVIEWIQ_SUMMARY_FLAN_ENABLED: ${REVIEWIQ_SUMMARY_FLAN_ENABLED:-true}
       PYTHONPATH: /srv/reviewiq:/srv/nlp
       REVIEWIQ_BILSTM_MODEL_PATH: /models/best_model.keras
