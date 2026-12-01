@@ -18,7 +18,8 @@ jobs:
       - run: uv sync --locked --python "3.11"
       - name: Cache pinned MiniLM tokenizer files (no model weights)
         run: |
-          echo "HF_HOME=$RUNNER_TEMP/huggingface" >> "$GITHUB_ENV"
+          export HF_HOME="$RUNNER_TEMP/huggingface"
+          echo "HF_HOME=$HF_HOME" >> "$GITHUB_ENV"
           uv run --locked python - <<'PY'
           from huggingface_hub import snapshot_download
 
