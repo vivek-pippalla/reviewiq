@@ -129,13 +129,18 @@ def test_live_ingestion_and_recovery(monkeypatch: pytest.MonkeyPatch, tmp_path: 
         command.downgrade(cfg, "0001_core")
         assert "ingestion_jobs" not in inspect(engine).get_table_names()
         assert len(inspect(engine).get_foreign_keys("model_runs")) == 1
+        command.upgrade(cfg, "0002_ingestion")
+        assert all(
+            fk["referred_table"] != "mock_orders"
+            for fk in inspect(engine).get_foreign_keys("support_tickets")
+        )
         command.upgrade(cfg, "head")
         schema = inspect(engine)
         assert any(
             fk["referred_table"] == "ingestion_jobs" for fk in schema.get_foreign_keys("model_runs")
         )
-        assert all(
-            fk["referred_table"] != "mock_orders"
+        assert any(
+            fk["referred_table"] == "mock_orders"
             for fk in schema.get_foreign_keys("support_tickets")
         )
         with Session(engine) as db, db.begin():

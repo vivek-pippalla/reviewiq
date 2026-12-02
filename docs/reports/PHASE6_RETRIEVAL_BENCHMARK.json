@@ -1,0 +1,213 @@
+{
+  "benchmark_id": "reviewiq-phase6-synthetic-retrieval-v1",
+  "config": {
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41:mean-l2-v1",
+    "fts_config": "english",
+    "index_version": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41:mean-l2-v1:page220-mean-l2-1",
+    "methods": [
+      "vector",
+      "lexical",
+      "union"
+    ],
+    "top_k": 10,
+    "union_order": "vector-first, then unseen lexical hits",
+    "union_repeat_check": true
+  },
+  "config_sha256": "62d7119cb68420da1affcb917643729bf934984359a2dacdce4f9c7883217c1f",
+  "dataset_sha256": "2d3522eca2f991279883f6d10f895d7be75d9505d70134b21c7e9bc1e06e588f",
+  "environment": {
+    "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "embedding_runtime": {
+      "python": "3.10.19",
+      "torch": "2.9.1+cpu",
+      "transformers": "4.57.3"
+    },
+    "embedding_version": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41:mean-l2-v1",
+    "pgvector": "0.8.0",
+    "postgresql": "16.10 (Debian 16.10-1.pgdg12+1)",
+    "python": "3.11.14"
+  },
+  "indexing": {
+    "batch_returns_this_run": [
+      0
+    ],
+    "indexed_rows": 10,
+    "new_rows_this_run": 0
+  },
+  "live_ollama": null,
+  "results": {
+    "lexical": {
+      "duplicate_hit_count": 0,
+      "mrr_at_10": 0.25,
+      "product_filter_violations": 0,
+      "queries": [
+        {
+          "duplicate_hit_count": 0,
+          "mrr_at_10": 0.0,
+          "query_id": "headphones-battery-drain",
+          "ranked_ids": [],
+          "recall_at_5": 0.0,
+          "stable_repeat": true
+        },
+        {
+          "duplicate_hit_count": 0,
+          "mrr_at_10": 0.0,
+          "query_id": "speaker-battery-runtime",
+          "ranked_ids": [],
+          "recall_at_5": 0.0,
+          "stable_repeat": true
+        },
+        {
+          "duplicate_hit_count": 0,
+          "mrr_at_10": 1.0,
+          "query_id": "headphones-comfort",
+          "ranked_ids": [
+            "a-comfort-1"
+          ],
+          "recall_at_5": 1.0,
+          "stable_repeat": true
+        },
+        {
+          "duplicate_hit_count": 0,
+          "mrr_at_10": 0.0,
+          "query_id": "speaker-bluetooth-setup",
+          "ranked_ids": [],
+          "recall_at_5": 0.0,
+          "stable_repeat": true
+        }
+      ],
+      "recall_at_5": 0.25,
+      "stable_repeats": true
+    },
+    "union": {
+      "duplicate_hit_count": 0,
+      "mrr_at_10": 1.0,
+      "product_filter_violations": 0,
+      "queries": [
+        {
+          "duplicate_hit_count": 0,
+          "mrr_at_10": 1.0,
+          "query_id": "headphones-battery-drain",
+          "ranked_ids": [
+            "a-battery-1",
+            "a-battery-2",
+            "a-battery-4",
+            "a-comfort-1",
+            "a-battery-3",
+            "a-audio-1"
+          ],
+          "recall_at_5": 1.0,
+          "stable_repeat": true
+        },
+        {
+          "duplicate_hit_count": 0,
+          "mrr_at_10": 1.0,
+          "query_id": "speaker-battery-runtime",
+          "ranked_ids": [
+            "b-battery-1",
+            "b-battery-2",
+            "b-audio-1",
+            "b-setup-1"
+          ],
+          "recall_at_5": 1.0,
+          "stable_repeat": true
+        },
+        {
+          "duplicate_hit_count": 0,
+          "mrr_at_10": 1.0,
+          "query_id": "headphones-comfort",
+          "ranked_ids": [
+            "a-comfort-1",
+            "a-battery-2",
+            "a-battery-1",
+            "a-audio-1",
+            "a-battery-4",
+            "a-battery-3"
+          ],
+          "recall_at_5": 1.0,
+          "stable_repeat": true
+        },
+        {
+          "duplicate_hit_count": 0,
+          "mrr_at_10": 1.0,
+          "query_id": "speaker-bluetooth-setup",
+          "ranked_ids": [
+            "b-setup-1",
+            "b-audio-1",
+            "b-battery-1",
+            "b-battery-2"
+          ],
+          "recall_at_5": 1.0,
+          "stable_repeat": true
+        }
+      ],
+      "recall_at_5": 1.0,
+      "stable_repeats": true
+    },
+    "vector": {
+      "duplicate_hit_count": 0,
+      "mrr_at_10": 1.0,
+      "product_filter_violations": 0,
+      "queries": [
+        {
+          "duplicate_hit_count": 0,
+          "mrr_at_10": 1.0,
+          "query_id": "headphones-battery-drain",
+          "ranked_ids": [
+            "a-battery-1",
+            "a-battery-2",
+            "a-battery-4",
+            "a-comfort-1",
+            "a-battery-3",
+            "a-audio-1"
+          ],
+          "recall_at_5": 1.0,
+          "stable_repeat": true
+        },
+        {
+          "duplicate_hit_count": 0,
+          "mrr_at_10": 1.0,
+          "query_id": "speaker-battery-runtime",
+          "ranked_ids": [
+            "b-battery-1",
+            "b-battery-2",
+            "b-audio-1",
+            "b-setup-1"
+          ],
+          "recall_at_5": 1.0,
+          "stable_repeat": true
+        },
+        {
+          "duplicate_hit_count": 0,
+          "mrr_at_10": 1.0,
+          "query_id": "headphones-comfort",
+          "ranked_ids": [
+            "a-comfort-1",
+            "a-battery-2",
+            "a-battery-1",
+            "a-audio-1",
+            "a-battery-4",
+            "a-battery-3"
+          ],
+          "recall_at_5": 1.0,
+          "stable_repeat": true
+        },
+        {
+          "duplicate_hit_count": 0,
+          "mrr_at_10": 1.0,
+          "query_id": "speaker-bluetooth-setup",
+          "ranked_ids": [
+            "b-setup-1",
+            "b-audio-1",
+            "b-battery-1",
+            "b-battery-2"
+          ],
+          "recall_at_5": 1.0,
+          "stable_repeat": true
+        }
+      ],
+      "recall_at_5": 1.0,
+      "stable_repeats": true
+    }
+  }
+}

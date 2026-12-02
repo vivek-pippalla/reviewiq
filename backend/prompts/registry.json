@@ -1,0 +1,12 @@
+{
+  "registry_version": "1",
+  "policy": "Prompt source and version are Git-backed; callers hash the exact prompt text or the generation configuration when that is what the provider uses.",
+  "prompts": [
+    {"version":"absa-evidence-2","source":"absa_component.py:PROMPT","tasks":["absa_primary"]},
+    {"version":"review-summary-4","source":"summary_component.py:summary_prompt(config)","tasks":["review_summarization_primary"],"hash_note":"Exact text hash includes the configured max_words value."},
+    {"version":"review-summary-flan-config-1","source":"summary_component.py:Flan.generation_config","tasks":["review_summarization_fallback"],"hash_note":"The traced hash is the selected generation configuration JSON, not a natural-language prompt."},
+    {"version":"review-extractive-2","source":"backend/app/intelligence.py:PROMPT","tasks":["review_intelligence_explanation"]},
+    {"version":"knowledge-grounded-1","source":"backend/app/knowledge.py:PROMPT","tasks":["document_grounded_answer"]},
+    {"version":"support-1","source":"backend/app/support.py:PROMPT","tasks":["support_draft"]}
+  ]
+}

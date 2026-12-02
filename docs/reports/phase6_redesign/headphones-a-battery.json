@@ -1,0 +1,333 @@
+{
+  "http": 200,
+  "response": {
+    "intent": "mixed",
+    "status": "answered",
+    "sql_metrics": {
+      "catalog": "overview",
+      "filters": {
+        "pipeline_version": "phase6-benchmark-1",
+        "product_ids": [
+          "d0f61176-fab4-5fdb-95ec-2aa10c5b5e39"
+        ],
+        "date_from": "2025-01-01T00:00:00Z",
+        "date_to": "2030-01-01T00:00:00Z",
+        "aspect": "battery",
+        "category": null,
+        "mapping_version": null,
+        "bucket": "month"
+      },
+      "data_as_of": "2026-12-02T09:22:23.749704Z",
+      "query_version": "review-analytics-1",
+      "selection": "latest persisted result per review in the requested pipeline",
+      "window": "reviewed_at >= date_from AND reviewed_at < date_to; UTC buckets",
+      "rows": [
+        {
+          "metric_id": "total_reviews",
+          "value": "4",
+          "unit": "reviews",
+          "numerator": null,
+          "denominator": 4,
+          "product_id": null,
+          "aspect": null,
+          "period": null,
+          "status": "available"
+        },
+        {
+          "metric_id": "negative_reviews",
+          "value": "3",
+          "unit": "reviews",
+          "numerator": null,
+          "denominator": 4,
+          "product_id": null,
+          "aspect": null,
+          "period": null,
+          "status": "available"
+        },
+        {
+          "metric_id": "known_reviews",
+          "value": "4",
+          "unit": "reviews",
+          "numerator": null,
+          "denominator": 4,
+          "product_id": null,
+          "aspect": null,
+          "period": null,
+          "status": "available"
+        },
+        {
+          "metric_id": "unknown_reviews",
+          "value": "0",
+          "unit": "reviews",
+          "numerator": null,
+          "denominator": 4,
+          "product_id": null,
+          "aspect": null,
+          "period": null,
+          "status": "available"
+        },
+        {
+          "metric_id": "positive_reviews",
+          "value": "1",
+          "unit": "reviews",
+          "numerator": null,
+          "denominator": 4,
+          "product_id": null,
+          "aspect": null,
+          "period": null,
+          "status": "available"
+        },
+        {
+          "metric_id": "mixed_reviews",
+          "value": "0",
+          "unit": "reviews",
+          "numerator": null,
+          "denominator": 4,
+          "product_id": null,
+          "aspect": null,
+          "period": null,
+          "status": "available"
+        },
+        {
+          "metric_id": "negative_percentage",
+          "value": "75.0000000000000000",
+          "unit": "percent",
+          "numerator": 3,
+          "denominator": 4,
+          "product_id": null,
+          "aspect": null,
+          "period": null,
+          "status": "available"
+        },
+        {
+          "metric_id": "positive_percentage",
+          "value": "25.0000000000000000",
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 4,
+          "product_id": null,
+          "aspect": null,
+          "period": null,
+          "status": "available"
+        },
+        {
+          "metric_id": "mixed_percentage",
+          "value": "0E-20",
+          "unit": "percent",
+          "numerator": 0,
+          "denominator": 4,
+          "product_id": null,
+          "aspect": null,
+          "period": null,
+          "status": "available"
+        },
+        {
+          "metric_id": "average_rating",
+          "value": "4.0000000000000000",
+          "unit": "rating",
+          "numerator": null,
+          "denominator": 4,
+          "product_id": null,
+          "aspect": null,
+          "period": null,
+          "status": "available"
+        }
+      ]
+    },
+    "numeric_text": [
+      "total_reviews: 4 reviews (denominator 4)",
+      "negative_reviews: 3 reviews (denominator 4)",
+      "known_reviews: 4 reviews (denominator 4)",
+      "unknown_reviews: 0 reviews (denominator 4)",
+      "positive_reviews: 1 reviews (denominator 4)",
+      "mixed_reviews: 0 reviews (denominator 4)",
+      "negative_percentage: 75.0000000000000000 percent (denominator 4)",
+      "positive_percentage: 25.0000000000000000 percent (denominator 4)",
+      "mixed_percentage: 0E-20 percent (denominator 4)",
+      "average_rating: 4.0000000000000000 rating (denominator 4)"
+    ],
+    "qualitative_text": "Negative feedback (persisted analysis): ?The battery will not hold a charge and shuts off before my commute ends.?\nPositive feedback (persisted analysis): ?The charge lasts all day and the battery indicator is accurate.?",
+    "citations": [
+      {
+        "citation_id": "review:c309045c-b50d-5418-aff5-b3061a613f7d",
+        "source_type": "review",
+        "source_id": "c309045c-b50d-5418-aff5-b3061a613f7d",
+        "product_id": "d0f61176-fab4-5fdb-95ec-2aa10c5b5e39",
+        "excerpt": "The battery will not hold a charge and shuts off before my commute ends.",
+        "pipeline_version": "phase6-benchmark-1",
+        "result_version": 1,
+        "retrieval_paths": [
+          "vector",
+          "lexical"
+        ],
+        "ranks": {
+          "vector": 1,
+          "lexical": 4
+        }
+      },
+      {
+        "citation_id": "review:27923d5f-be26-5929-90fb-8a320734079c",
+        "source_type": "review",
+        "source_id": "27923d5f-be26-5929-90fb-8a320734079c",
+        "product_id": "d0f61176-fab4-5fdb-95ec-2aa10c5b5e39",
+        "excerpt": "The charge lasts all day and the battery indicator is accurate.",
+        "pipeline_version": "phase6-benchmark-1",
+        "result_version": 1,
+        "retrieval_paths": [
+          "vector",
+          "lexical"
+        ],
+        "ranks": {
+          "vector": 3,
+          "lexical": 1
+        }
+      }
+    ],
+    "retrieval_run_id": "e65db7aa-04a2-4d21-93bf-1783f58fa162",
+    "model_run_id": "4449e037-1dad-428f-9b76-eb1f667923c7",
+    "limitations": [
+      "Fixed question grammar; supply products, dates and aspects as typed filters.",
+      "Generated qualitative text is nonauthoritative; display numbers only from sql_metrics or numeric_text."
+    ],
+    "consulted_sources": [
+      {
+        "citation_id": "review:c309045c-b50d-5418-aff5-b3061a613f7d",
+        "source_type": "review",
+        "source_id": "c309045c-b50d-5418-aff5-b3061a613f7d",
+        "product_id": "d0f61176-fab4-5fdb-95ec-2aa10c5b5e39",
+        "excerpt": "The battery will not hold a charge and shuts off before my commute ends.",
+        "pipeline_version": "phase6-benchmark-1",
+        "result_version": 1,
+        "retrieval_paths": [
+          "vector",
+          "lexical"
+        ],
+        "ranks": {
+          "vector": 1,
+          "lexical": 4
+        }
+      },
+      {
+        "citation_id": "review:a454bb51-c8b9-524b-9c6a-127c09628b96",
+        "source_type": "review",
+        "source_id": "a454bb51-c8b9-524b-9c6a-127c09628b96",
+        "product_id": "d0f61176-fab4-5fdb-95ec-2aa10c5b5e39",
+        "excerpt": "Battery life is poor; I need to recharge these headphones every afternoon.",
+        "pipeline_version": "phase6-benchmark-1",
+        "result_version": 1,
+        "retrieval_paths": [
+          "vector",
+          "lexical"
+        ],
+        "ranks": {
+          "vector": 2,
+          "lexical": 3
+        }
+      },
+      {
+        "citation_id": "review:27923d5f-be26-5929-90fb-8a320734079c",
+        "source_type": "review",
+        "source_id": "27923d5f-be26-5929-90fb-8a320734079c",
+        "product_id": "d0f61176-fab4-5fdb-95ec-2aa10c5b5e39",
+        "excerpt": "The charge lasts all day and the battery indicator is accurate.",
+        "pipeline_version": "phase6-benchmark-1",
+        "result_version": 1,
+        "retrieval_paths": [
+          "vector",
+          "lexical"
+        ],
+        "ranks": {
+          "vector": 3,
+          "lexical": 1
+        }
+      },
+      {
+        "citation_id": "review:817c9f2d-7142-5f15-92c9-3e0769563f99",
+        "source_type": "review",
+        "source_id": "817c9f2d-7142-5f15-92c9-3e0769563f99",
+        "product_id": "d0f61176-fab4-5fdb-95ec-2aa10c5b5e39",
+        "excerpt": "The headphones battery drains after about two hours, even when fully charged.",
+        "pipeline_version": "phase6-benchmark-1",
+        "result_version": 1,
+        "retrieval_paths": [
+          "vector",
+          "lexical"
+        ],
+        "ranks": {
+          "vector": 4,
+          "lexical": 2
+        }
+      }
+    ]
+  },
+  "persisted_hits": [
+    {
+      "ranks": {
+        "vector": 1,
+        "lexical": 4
+      },
+      "excerpt": "The battery will not hold a charge and shuts off before my commute ends.",
+      "source_id": "c309045c-b50d-5418-aff5-b3061a613f7d",
+      "product_id": "d0f61176-fab4-5fdb-95ec-2aa10c5b5e39",
+      "citation_id": "review:c309045c-b50d-5418-aff5-b3061a613f7d",
+      "source_type": "review",
+      "result_version": 1,
+      "retrieval_paths": [
+        "vector",
+        "lexical"
+      ],
+      "pipeline_version": "phase6-benchmark-1"
+    },
+    {
+      "ranks": {
+        "vector": 2,
+        "lexical": 3
+      },
+      "excerpt": "Battery life is poor; I need to recharge these headphones every afternoon.",
+      "source_id": "a454bb51-c8b9-524b-9c6a-127c09628b96",
+      "product_id": "d0f61176-fab4-5fdb-95ec-2aa10c5b5e39",
+      "citation_id": "review:a454bb51-c8b9-524b-9c6a-127c09628b96",
+      "source_type": "review",
+      "result_version": 1,
+      "retrieval_paths": [
+        "vector",
+        "lexical"
+      ],
+      "pipeline_version": "phase6-benchmark-1"
+    },
+    {
+      "ranks": {
+        "vector": 3,
+        "lexical": 1
+      },
+      "excerpt": "The charge lasts all day and the battery indicator is accurate.",
+      "source_id": "27923d5f-be26-5929-90fb-8a320734079c",
+      "product_id": "d0f61176-fab4-5fdb-95ec-2aa10c5b5e39",
+      "citation_id": "review:27923d5f-be26-5929-90fb-8a320734079c",
+      "source_type": "review",
+      "result_version": 1,
+      "retrieval_paths": [
+        "vector",
+        "lexical"
+      ],
+      "pipeline_version": "phase6-benchmark-1"
+    },
+    {
+      "ranks": {
+        "vector": 4,
+        "lexical": 2
+      },
+      "excerpt": "The headphones battery drains after about two hours, even when fully charged.",
+      "source_id": "817c9f2d-7142-5f15-92c9-3e0769563f99",
+      "product_id": "d0f61176-fab4-5fdb-95ec-2aa10c5b5e39",
+      "citation_id": "review:817c9f2d-7142-5f15-92c9-3e0769563f99",
+      "source_type": "review",
+      "result_version": 1,
+      "retrieval_paths": [
+        "vector",
+        "lexical"
+      ],
+      "pipeline_version": "phase6-benchmark-1"
+    }
+  ]
+}

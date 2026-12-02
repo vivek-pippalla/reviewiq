@@ -27,6 +27,8 @@ class EnrichRequest(Input):
 
 
 class ReviewFilter(Input):
+    query: str | None = Field(default=None, min_length=1, max_length=2000)
+    aspect: str | None = Field(default=None, min_length=1, max_length=200)
     product_id: UUID | None = None
     sentiment: Literal["positive", "negative", "mixed"] | None = None
     date_from: datetime | None = None
@@ -145,6 +147,11 @@ def list_reviews(
         LEFT JOIN review_predictions p ON p.review_id=r.id AND p.pipeline_version=j.pipeline_version
             AND p.result_version=j.result_version
         WHERE (CAST(:product_id AS uuid) IS NULL OR r.product_id=:product_id)
+            AND (CAST(:query AS varchar) IS NULL OR strpos(lower(r.raw_text),lower(:query))>0)
+            AND (CAST(:aspect AS varchar) IS NULL OR EXISTS (
+                SELECT 1 FROM review_aspects a WHERE a.review_id=r.id
+                AND a.pipeline_version=j.pipeline_version AND a.result_version=j.result_version
+                AND a.aspect_key=:aspect))
             AND (CAST(:sentiment AS varchar) IS NULL OR p.resolved_label=:sentiment)
             AND (CAST(:date_from AS timestamptz) IS NULL OR r.reviewed_at>=:date_from)
             AND (CAST(:date_to AS timestamptz) IS NULL OR r.reviewed_at<=:date_to)

@@ -60,8 +60,20 @@ def run_worker(queue: Queue, settings: Settings) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["run", "smoke", "reconcile"])
+    parser.add_argument("command", choices=["run", "smoke", "reconcile", "index-reviews"])
     args = parser.parse_args()
+    if args.command == "index-reviews":
+        from sqlalchemy.orm import Session
+
+        from app.review_retrieval import index_reviews
+
+        engine = make_engine(Settings())
+        try:
+            with Session(engine) as db:
+                print(f"Indexed {index_reviews(db)} reviews")
+        finally:
+            engine.dispose()
+        return
     try:
         settings = QueueSettings()
     except ValidationError:

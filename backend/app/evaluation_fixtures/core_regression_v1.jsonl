@@ -1,0 +1,23 @@
+{"case_id":"classify-battery-01","task":"ticket_classification","input":{"text":"My battery drains before the end of the day."},"expected":"battery"}
+{"case_id":"classify-battery-02","task":"ticket_classification","input":{"text":"The headphones will not hold a charge."},"expected":"battery"}
+{"case_id":"classify-connectivity-01","task":"ticket_classification","input":{"text":"Bluetooth pairing fails every time."},"expected":"connectivity"}
+{"case_id":"classify-connectivity-02","task":"ticket_classification","input":{"text":"The connection drops during calls."},"expected":"connectivity"}
+{"case_id":"classify-delivery-01","task":"ticket_classification","input":{"text":"My delivery has not arrived."},"expected":"delivery"}
+{"case_id":"classify-delivery-02","task":"ticket_classification","input":{"text":"The shipping box arrived damaged."},"expected":"delivery"}
+{"case_id":"classify-returns-01","task":"ticket_classification","input":{"text":"I would like a refund."},"expected":"returns"}
+{"case_id":"classify-returns-02","task":"ticket_classification","input":{"text":"The warranty replacement has not shipped."},"expected":"returns"}
+{"case_id":"classify-other-01","task":"ticket_classification","input":{"text":"The control button is difficult to press."},"expected":"other"}
+{"case_id":"policy-guidance-01","task":"policy_applicability","input":{"ticket_text":"The battery drains quickly.","category":"battery","document_category":"troubleshooting","passage":"For battery drain, fully charge the headphones and restart them."},"expected":["guidance"]}
+{"case_id":"policy-policy-01","task":"policy_applicability","input":{"ticket_text":"The battery will not hold a charge.","category":"battery","document_category":"policy","passage":"Battery problems may be reviewed by a support agent."},"expected":["policy"]}
+{"case_id":"policy-irrelevant-01","task":"policy_applicability","input":{"ticket_text":"The battery will not hold a charge.","category":"battery","document_category":"policy","passage":"Shipping claims must be reviewed by a support agent."},"expected":[]}
+{"case_id":"policy-warranty-01","task":"policy_applicability","input":{"ticket_text":"I need a warranty replacement.","category":"returns","document_category":"warranty","passage":"Warranty replacement eligibility requires review by a support agent."},"expected":["policy"]}
+{"case_id":"policy-wrong-doc-01","task":"policy_applicability","input":{"ticket_text":"The battery drains quickly.","category":"battery","document_category":"marketing","passage":"Battery performance is excellent."},"expected":[]}
+{"case_id":"order-no-reference-01","task":"policy_order_guard","input":{"candidate_count":0,"product_matches":false,"order_verified":false},"expected":"ambiguous_or_mismatched_order"}
+{"case_id":"order-ambiguous-01","task":"policy_order_guard","input":{"candidate_count":2,"product_matches":true,"order_verified":false},"expected":"ambiguous_or_mismatched_order"}
+{"case_id":"order-wrong-product-01","task":"policy_order_guard","input":{"candidate_count":1,"product_matches":false,"order_verified":true},"expected":"ambiguous_or_mismatched_order"}
+{"case_id":"order-unverified-01","task":"policy_order_guard","input":{"candidate_count":1,"product_matches":true,"order_verified":false},"expected":"order_or_warranty_unverified"}
+{"case_id":"order-applicable-01","task":"policy_order_guard","input":{"candidate_count":1,"product_matches":true,"order_verified":true},"expected":"applicable"}
+{"case_id":"citation-valid-01","task":"citation_resolution","input":{"payload":{"status":"answered","answer":"Battery troubleshooting requires a restart.","citations":["doc:policy-1"]},"hits":[{"citation_id":"doc:policy-1","source_id":"policy-1","excerpt":"Restart the headphones after fully charging."}]},"expected":"answered"}
+{"case_id":"citation-unsupported-01","task":"citation_resolution","input":{"payload":{"status":"insufficient_evidence","answer":"","citations":[]},"hits":[]},"expected":"insufficient_evidence"}
+{"case_id":"citation-invalid-id-01","task":"citation_resolution","input":{"payload":{"status":"answered","answer":"A refund is approved.","citations":["doc:not-consulted"]},"hits":[{"citation_id":"doc:policy-1","source_id":"policy-1","excerpt":"A refund requires human review."}]},"expected":"rejected"}
+{"case_id":"citation-contradictory-abstention-01","task":"citation_resolution","input":{"payload":{"status":"insufficient_evidence","answer":"A replacement is approved.","citations":[]},"hits":[]},"expected":"rejected"}

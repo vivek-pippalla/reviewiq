@@ -356,7 +356,11 @@ def retry_job(
 
 @router.post("/tickets", status_code=201)
 def create_ticket(
-    db: DB, user: Authenticated, data: TicketCreate, idempotency_key: HeaderKey = None
+    request: Request,
+    db: DB,
+    user: Authenticated,
+    data: TicketCreate,
+    idempotency_key: HeaderKey = None,
 ) -> TicketView:
     if user.role not in {"support", "admin"}:
         raise HTTPException(403)
@@ -377,6 +381,11 @@ def create_ticket(
         optional_text(data.mock_order_reference, "invalid_optional_field"),
         external,
         idempotency_key,
+    )
+    db.execute(
+        text("""INSERT INTO audit_events(id,actor_id,event_type,entity_type,entity_id,request_id)
+        VALUES (:id,:actor,'ticket_intake','ticket',:ticket,:request)"""),
+        dict(id=uuid4(), actor=user.id, ticket=result["id"], request=request.state.request_id),
     )
     db.commit()
     return TicketView.model_validate(result)

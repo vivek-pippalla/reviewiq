@@ -1,0 +1,16 @@
+{
+  "case_id": "phase6-headphones-battery-live-v1",
+  "source_artifact": "docs/reports/phase6_redesign/headphones-a-battery.json",
+  "label_provenance": "Author-authored theme inventory from the synthetic consulted excerpts and recorded response; not human-adjudicated.",
+  "consulted": [
+    {"source_id":"c309045c-b50d-5418-aff5-b3061a613f7d","theme":"commute_shutdown","excerpt":"The battery will not hold a charge and shuts off before my commute ends.","needles":["shuts off before my commute"]},
+    {"source_id":"a454bb51-c8b9-524b-9c6a-127c09628b96","theme":"afternoon_recharge","excerpt":"Battery life is poor; I need to recharge these headphones every afternoon.","needles":["every afternoon"]},
+    {"source_id":"817c9f2d-7142-5f15-92c9-3e0769563f99","theme":"two_hour_drain","excerpt":"The headphones battery drains after about two hours, even when fully charged.","needles":["two hours"]},
+    {"source_id":"27923d5f-be26-5929-90fb-8a320734079c","theme":"all_day_runtime","excerpt":"The charge lasts all day and the battery indicator is accurate.","needles":["all day"]}
+  ],
+  "cited": [
+    {"source_id":"c309045c-b50d-5418-aff5-b3061a613f7d","excerpt":"The battery will not hold a charge and shuts off before my commute ends."},
+    {"source_id":"27923d5f-be26-5929-90fb-8a320734079c","excerpt":"The charge lasts all day and the battery indicator is accurate."}
+  ],
+  "expected_coverage": 0.5
+}

@@ -18,15 +18,21 @@ from redis.exceptions import RedisError
 from starlette.exceptions import HTTPException
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
+from app.analytics import router as analytics_router
 from app.db import make_engine
 from app.document_api import router as document_router
 from app.enrichment_api import router as enrichment_router
+from app.evaluation_api import monitoring_router
+from app.evaluation_api import router as evaluation_router
 from app.ingestion_api import router as ingestion_router
 from app.ingestion_csv import MAX_BYTES, CsvProblem
+from app.intelligence import router as intelligence_router
 from app.knowledge import router as knowledge_router
+from app.review_retrieval import router as review_retrieval_router
 from app.routes import router
 from app.sentiment import OverallSentimentService
 from app.settings import QueueSettings, Settings
+from app.support import router as support_router
 
 logger = logging.getLogger("uvicorn.error")
 ID_PATTERN = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}")
@@ -135,9 +141,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.add_middleware(UploadBodyLimit)
     app.include_router(router)
     app.include_router(ingestion_router)
+    app.include_router(support_router)
     app.include_router(enrichment_router)
     app.include_router(document_router)
     app.include_router(knowledge_router)
+    app.include_router(analytics_router)
+    app.include_router(review_retrieval_router)
+    app.include_router(intelligence_router)
+    app.include_router(evaluation_router)
+    app.include_router(monitoring_router)
 
     @app.exception_handler(CsvProblem)
     async def ingestion_error(request: Request, exc: CsvProblem) -> JSONResponse:

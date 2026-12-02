@@ -1,0 +1,22 @@
+{
+  "dataset_id": "reviewiq-phase8-synthetic-sql-v1",
+  "label_provenance": "Hand-authored expected aggregates from synthetic rows; not derived from application output.",
+  "pipeline_version": "p8-fixture-v1",
+  "products": [
+    "00000000-0000-4000-8000-000000000001",
+    "00000000-0000-4000-8000-000000000002"
+  ],
+  "reviews": [
+    {"id":"10000000-0000-4000-8000-000000000001","product_id":"00000000-0000-4000-8000-000000000001","reviewed_at":"2026-01-05T12:00:00Z","rating":2,"label":"negative","aspects":[{"aspect_key":"battery","sentiment":"negative"}]},
+    {"id":"10000000-0000-4000-8000-000000000002","product_id":"00000000-0000-4000-8000-000000000001","reviewed_at":"2026-01-15T12:00:00Z","rating":5,"label":"positive","aspects":[{"aspect_key":"battery","sentiment":"positive"}]},
+    {"id":"10000000-0000-4000-8000-000000000003","product_id":"00000000-0000-4000-8000-000000000001","reviewed_at":"2026-02-07T12:00:00Z","rating":4,"label":"mixed","aspects":[{"aspect_key":"battery","sentiment":"mixed"}]},
+    {"id":"10000000-0000-4000-8000-000000000004","product_id":"00000000-0000-4000-8000-000000000002","reviewed_at":"2026-02-18T12:00:00Z","rating":2,"label":"negative","aspects":[{"aspect_key":"battery","sentiment":"negative"}]},
+    {"id":"10000000-0000-4000-8000-000000000005","product_id":"00000000-0000-4000-8000-000000000002","reviewed_at":"2026-02-20T12:00:00Z","rating":3,"label":null,"aspects":[]}
+  ],
+  "expected": {
+    "overview": {"total_reviews":5,"known_reviews":4,"negative_reviews":2,"negative_percentage":"50","average_rating":"3.2"},
+    "aspects": {"total_reviews":4,"negative_reviews":2,"negative_percentage":"50"},
+    "trends": {"months":["2026-01-01T00:00:00Z","2026-02-01T00:00:00Z"],"totals":[2,3]},
+    "compare": {"totals_by_product":[3,2]}
+  }
+}

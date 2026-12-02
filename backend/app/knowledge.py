@@ -14,6 +14,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import text
 
 from app.embeddings import VERSION, embed
+from app.llm_trace import provider_model, provider_usage
 from app.routes import DB, Authenticated
 
 router = APIRouter(prefix="/api/v1")
@@ -144,6 +145,8 @@ def validate_answer(payload: Any, hits: list[dict[str, Any]]) -> dict[str, Any]:
     if not isinstance(payload, dict):
         raise ValueError("invalid_answer")
     if payload.get("status") == "insufficient_evidence":
+        if payload.get("answer") or payload.get("citations"):
+            raise ValueError("contradictory_abstention")
         return dict(answer="", status="insufficient_evidence", citations=[])
     citations = payload.get("citations")
     answer = payload.get("answer")
@@ -198,6 +201,7 @@ def ask(data: Question, request: Request, db: DB, user: Authenticated) -> dict[s
     )
     db.commit()
     started = perf_counter()
+    provider: dict[str, Any] = {}
     try:
         body = dict(
             model=model,
@@ -237,6 +241,8 @@ def ask(data: Question, request: Request, db: DB, user: Authenticated) -> dict[s
         if len(raw) > 131072:
             raise ValueError("provider_response_limit")
         provider = json.loads(raw)
+        if not isinstance(provider, dict):
+            raise ValueError("provider_response_invalid")
         answer = validate_answer(json.loads(provider["message"]["content"]), result["hits"])
         # Re-check approval/applicability after provider latency before releasing source excerpts.
         for hit in answer["citations"]:
@@ -248,25 +254,38 @@ def ask(data: Question, request: Request, db: DB, user: Authenticated) -> dict[s
             ).first()
             if active is None:
                 raise ValueError("citation_revoked")
+        input_tokens, output_tokens = provider_usage(provider)
         db.execute(
             text("""UPDATE model_runs SET status='succeeded',ended_at=now(),latency_ms=:ms,
-          input_tokens=:input,output_tokens=:output WHERE id=:id"""),
+          model_version=:version,input_tokens=:input,output_tokens=:output WHERE id=:id"""),
             dict(
                 id=identity,
-                ms=int((perf_counter() - started) * 1000),
-                input=provider.get("prompt_eval_count"),
-                output=provider.get("eval_count"),
+                ms=max(0, int((perf_counter() - started) * 1000)),
+                version=provider_model(provider, model),
+                input=input_tokens,
+                output=output_tokens,
             ),
         )
         db.commit()
         base["model_run_id"] = str(identity)
         return dict(base, **answer)
-    except Exception:
+    except Exception as exc:
         db.rollback()
+        input_tokens, output_tokens = provider_usage(provider)
+        status = "timeout" if isinstance(exc, TimeoutError) else "failed"
         db.execute(
-            text("""UPDATE model_runs SET status='failed',ended_at=now(),latency_ms=:ms,
-          error_code='knowledge_generation_failed' WHERE id=:id"""),
-            dict(id=identity, ms=int((perf_counter() - started) * 1000)),
+            text("""UPDATE model_runs SET status=:status,ended_at=now(),latency_ms=:ms,
+          model_version=:version,input_tokens=:input,output_tokens=:output,
+          error_code='knowledge_generation_failed',
+          error_detail_redacted='provider_call_or_output_validation_failed' WHERE id=:id"""),
+            dict(
+                id=identity,
+                status=status,
+                ms=max(0, int((perf_counter() - started) * 1000)),
+                version=provider_model(provider, model),
+                input=input_tokens,
+                output=output_tokens,
+            ),
         )
         db.commit()
         raise HTTPException(424, detail="knowledge_generation_failed") from None

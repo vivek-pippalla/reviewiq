@@ -1,0 +1,447 @@
+[
+  {
+    "id": "026827ec-c1b2-400d-91d1-94864dc3c70e",
+    "source_system": "api",
+    "external_ticket_id": null,
+    "api_idempotency_key": "329536fc-fade-457b-acc2-37116fc3cc02",
+    "product_id": "53de13e1-8c7e-4853-af02-8c4b7d86801a",
+    "raw_text": "My battery drains quickly.",
+    "order_reference": null,
+    "source_created_at": null,
+    "mock_order_id": null,
+    "issue_category": "battery",
+    "ingestion_job_id": null,
+    "raw_hash": "bc64a7c46b96a19777163bef3824713156b19182e3198703804e16808d64daff",
+    "content_hash": "6a450972de1028aaf06583a10cd7cc1dd631c5b80a0f9bd075fb75118dd532fb",
+    "status": "approved",
+    "version": 6,
+    "created_by": "c855523d-9a21-43bc-afb0-298a2ddb931c",
+    "created_at": "2026-12-02T13:38:38.496318+00:00",
+    "updated_at": "2026-12-02T13:39:06.125075+00:00",
+    "actions": [
+      {
+        "id": "c6732553-301a-4c08-8cc6-da0c7ad2e87f",
+        "ticket_id": "026827ec-c1b2-400d-91d1-94864dc3c70e",
+        "revision": 1,
+        "parent_action_id": null,
+        "status": "superseded",
+        "text": "Thank you for letting us know.\n\nFor battery drain, fully charge the headphones and restart them.\n\nBattery problems may be reviewed by a support agent. A refund or replacement requires human review.\n\nCould you share what you have already tried?",
+        "citations": [
+          {
+            "page": null,
+            "ranks": {
+              "vector": 1
+            },
+            "excerpt": "For battery drain, fully charge the headphones and restart them.",
+            "version": 1,
+            "chunk_id": "bdbba711-127c-48d5-a6c2-8eac394f3885",
+            "filename": "troubleshooting.txt",
+            "source_id": "2ee657a6-6720-45fa-89b0-bf0e486894fd",
+            "citation_id": "doc:2ee657a6-6720-45fa-89b0-bf0e486894fd:1:bdbba711-127c-48d5-a6c2-8eac394f3885",
+            "source_type": "document",
+            "per_path_scores": {
+              "vector": 0.46854449902342443
+            },
+            "retrieval_paths": [
+              "vector"
+            ],
+            "missing_expiration": true
+          },
+          {
+            "page": null,
+            "ranks": {
+              "vector": 2
+            },
+            "excerpt": "Battery problems may be reviewed by a support agent. A refund or replacement requires human review.",
+            "version": 1,
+            "chunk_id": "2ae84e01-c86d-4ed2-98b5-8d658ea5c254",
+            "filename": "policy.txt",
+            "source_id": "75c83549-7df2-423e-84d8-e7cc70cfb88f",
+            "citation_id": "doc:75c83549-7df2-423e-84d8-e7cc70cfb88f:1:2ae84e01-c86d-4ed2-98b5-8d658ea5c254",
+            "source_type": "document",
+            "per_path_scores": {
+              "vector": 0.4027068018913298
+            },
+            "retrieval_paths": [
+              "vector"
+            ],
+            "missing_expiration": true
+          }
+        ],
+        "model_run_id": "866aa11f-2668-4ff3-8dcb-8bd5abbe63dd",
+        "retrieval_run_id": "88ee5277-2846-42cf-b04b-a3ed74875aa8",
+        "actor_id": "c855523d-9a21-43bc-afb0-298a2ddb931c",
+        "created_at": "2026-12-02T13:39:05.978399+00:00"
+      },
+      {
+        "id": "eee25745-2b82-49ad-8511-7858462d256f",
+        "ticket_id": "026827ec-c1b2-400d-91d1-94864dc3c70e",
+        "revision": 2,
+        "parent_action_id": "c6732553-301a-4c08-8cc6-da0c7ad2e87f",
+        "status": "approved",
+        "text": "I understand your concern.\n\nFor battery drain, fully charge the headphones and restart them.\n\nBattery problems may be reviewed by a support agent. A refund or replacement requires human review.\n\nCould you share what you have already tried?",
+        "citations": [
+          {
+            "page": null,
+            "ranks": {
+              "vector": 1
+            },
+            "excerpt": "For battery drain, fully charge the headphones and restart them.",
+            "version": 1,
+            "chunk_id": "bdbba711-127c-48d5-a6c2-8eac394f3885",
+            "filename": "troubleshooting.txt",
+            "source_id": "2ee657a6-6720-45fa-89b0-bf0e486894fd",
+            "citation_id": "doc:2ee657a6-6720-45fa-89b0-bf0e486894fd:1:bdbba711-127c-48d5-a6c2-8eac394f3885",
+            "source_type": "document",
+            "per_path_scores": {
+              "vector": 0.46854449902342443
+            },
+            "retrieval_paths": [
+              "vector"
+            ],
+            "missing_expiration": true
+          },
+          {
+            "page": null,
+            "ranks": {
+              "vector": 2
+            },
+            "excerpt": "Battery problems may be reviewed by a support agent. A refund or replacement requires human review.",
+            "version": 1,
+            "chunk_id": "2ae84e01-c86d-4ed2-98b5-8d658ea5c254",
+            "filename": "policy.txt",
+            "source_id": "75c83549-7df2-423e-84d8-e7cc70cfb88f",
+            "citation_id": "doc:75c83549-7df2-423e-84d8-e7cc70cfb88f:1:2ae84e01-c86d-4ed2-98b5-8d658ea5c254",
+            "source_type": "document",
+            "per_path_scores": {
+              "vector": 0.4027068018913298
+            },
+            "retrieval_paths": [
+              "vector"
+            ],
+            "missing_expiration": true
+          }
+        ],
+        "model_run_id": "866aa11f-2668-4ff3-8dcb-8bd5abbe63dd",
+        "retrieval_run_id": "88ee5277-2846-42cf-b04b-a3ed74875aa8",
+        "actor_id": "c855523d-9a21-43bc-afb0-298a2ddb931c",
+        "created_at": "2026-12-02T13:39:06.054721+00:00"
+      }
+    ],
+    "decisions": [
+      {
+        "action_id": "eee25745-2b82-49ad-8511-7858462d256f",
+        "revision": 2,
+        "actor_id": "c855523d-9a21-43bc-afb0-298a2ddb931c",
+        "decision": "approve",
+        "reason": null,
+        "text_hash": "344defe5de302dbacfafd9ad3fba6783378ec2bcb67e8d0d1491311cb7cd9a74",
+        "retrieval_run_id": "88ee5277-2846-42cf-b04b-a3ed74875aa8",
+        "request_id": "7394a15e38674b2a937aab24cea345ca",
+        "idempotency_key": null,
+        "created_at": "2026-12-02T13:39:06.125075+00:00"
+      }
+    ],
+    "events": [
+      {
+        "id": "22b30340-0bbd-4baa-9b37-3e5bed374466",
+        "event_type": "support_classified",
+        "actor_id": "c855523d-9a21-43bc-afb0-298a2ddb931c",
+        "request_id": "6bfa3b7f726041d1bd9c888485fe6d59",
+        "previous_state": "open",
+        "next_state": "classified",
+        "metadata_json": {
+          "rule": "support-rules-1",
+          "category": "battery"
+        }
+      },
+      {
+        "id": "1c914070-4fbd-48ca-90d3-881709c97c6b",
+        "event_type": "support_generation_requested",
+        "actor_id": "c855523d-9a21-43bc-afb0-298a2ddb931c",
+        "request_id": "750d88989706444ab8a9f34ffaad8d00",
+        "previous_state": "classified",
+        "next_state": "draft_pending",
+        "metadata_json": {}
+      },
+      {
+        "id": "767c4475-9345-437e-8b58-ac0d0b06a67f",
+        "event_type": "support_draft_created",
+        "actor_id": "c855523d-9a21-43bc-afb0-298a2ddb931c",
+        "request_id": "750d88989706444ab8a9f34ffaad8d00",
+        "previous_state": "draft_pending",
+        "next_state": "awaiting_approval",
+        "metadata_json": {
+          "run": "88ee5277-2846-42cf-b04b-a3ed74875aa8",
+          "model": "866aa11f-2668-4ff3-8dcb-8bd5abbe63dd",
+          "action": "c6732553-301a-4c08-8cc6-da0c7ad2e87f",
+          "parent": null
+        }
+      },
+      {
+        "id": "7771098a-c051-4207-92f2-0c6a03042ecf",
+        "event_type": "support_edited",
+        "actor_id": "c855523d-9a21-43bc-afb0-298a2ddb931c",
+        "request_id": "da8e9bf3e24a42289a97fb8164b77aba",
+        "previous_state": "awaiting_approval",
+        "next_state": "awaiting_approval",
+        "metadata_json": {
+          "action": "eee25745-2b82-49ad-8511-7858462d256f",
+          "parent": "c6732553-301a-4c08-8cc6-da0c7ad2e87f"
+        }
+      },
+      {
+        "id": "136721b1-60ba-48e6-8f4a-b57e740e0f90",
+        "event_type": "support_approved",
+        "actor_id": "c855523d-9a21-43bc-afb0-298a2ddb931c",
+        "request_id": "7394a15e38674b2a937aab24cea345ca",
+        "previous_state": "awaiting_approval",
+        "next_state": "approved",
+        "metadata_json": {
+          "action": "eee25745-2b82-49ad-8511-7858462d256f",
+          "revision": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "0b501680-51c4-46ac-bfef-b50a65993e8b",
+    "source_system": "api",
+    "external_ticket_id": null,
+    "api_idempotency_key": "2f0c2a96-e614-4102-aa13-d8c9aad1a14f",
+    "product_id": "53de13e1-8c7e-4853-af02-8c4b7d86801a",
+    "raw_text": "My battery drains quickly.",
+    "order_reference": null,
+    "source_created_at": null,
+    "mock_order_id": null,
+    "issue_category": "battery",
+    "ingestion_job_id": null,
+    "raw_hash": "bc64a7c46b96a19777163bef3824713156b19182e3198703804e16808d64daff",
+    "content_hash": "6a450972de1028aaf06583a10cd7cc1dd631c5b80a0f9bd075fb75118dd532fb",
+    "status": "approved",
+    "version": 8,
+    "created_by": "c855523d-9a21-43bc-afb0-298a2ddb931c",
+    "created_at": "2026-12-02T13:39:06.243511+00:00",
+    "updated_at": "2026-12-02T13:39:28.679943+00:00",
+    "actions": [
+      {
+        "id": "04ea0ebc-c753-4c22-8300-75ec768e6270",
+        "ticket_id": "0b501680-51c4-46ac-bfef-b50a65993e8b",
+        "revision": 1,
+        "parent_action_id": null,
+        "status": "rejected",
+        "text": "Thank you for letting us know.\n\nFor battery drain, fully charge the headphones and restart them.\n\nBattery problems may be reviewed by a support agent. A refund or replacement requires human review.\n\nCould you share what you have already tried?",
+        "citations": [
+          {
+            "page": null,
+            "ranks": {
+              "vector": 1
+            },
+            "excerpt": "For battery drain, fully charge the headphones and restart them.",
+            "version": 1,
+            "chunk_id": "bdbba711-127c-48d5-a6c2-8eac394f3885",
+            "filename": "troubleshooting.txt",
+            "source_id": "2ee657a6-6720-45fa-89b0-bf0e486894fd",
+            "citation_id": "doc:2ee657a6-6720-45fa-89b0-bf0e486894fd:1:bdbba711-127c-48d5-a6c2-8eac394f3885",
+            "source_type": "document",
+            "per_path_scores": {
+              "vector": 0.46854449902342443
+            },
+            "retrieval_paths": [
+              "vector"
+            ],
+            "missing_expiration": true
+          },
+          {
+            "page": null,
+            "ranks": {
+              "vector": 2
+            },
+            "excerpt": "Battery problems may be reviewed by a support agent. A refund or replacement requires human review.",
+            "version": 1,
+            "chunk_id": "2ae84e01-c86d-4ed2-98b5-8d658ea5c254",
+            "filename": "policy.txt",
+            "source_id": "75c83549-7df2-423e-84d8-e7cc70cfb88f",
+            "citation_id": "doc:75c83549-7df2-423e-84d8-e7cc70cfb88f:1:2ae84e01-c86d-4ed2-98b5-8d658ea5c254",
+            "source_type": "document",
+            "per_path_scores": {
+              "vector": 0.4027068018913298
+            },
+            "retrieval_paths": [
+              "vector"
+            ],
+            "missing_expiration": true
+          }
+        ],
+        "model_run_id": "1ada21d2-41e6-47ce-b3a8-e0baae6a2434",
+        "retrieval_run_id": "0b307d1b-28aa-438b-934c-165269d97588",
+        "actor_id": "c855523d-9a21-43bc-afb0-298a2ddb931c",
+        "created_at": "2026-12-02T13:39:17.794876+00:00"
+      },
+      {
+        "id": "9aaa91e1-5fb9-4df8-9d31-720e9fec9851",
+        "ticket_id": "0b501680-51c4-46ac-bfef-b50a65993e8b",
+        "revision": 2,
+        "parent_action_id": "04ea0ebc-c753-4c22-8300-75ec768e6270",
+        "status": "approved",
+        "text": "Thank you for letting us know.\n\nFor battery drain, fully charge the headphones and restart them.\n\nBattery problems may be reviewed by a support agent. A refund or replacement requires human review.\n\nCould you share what you have already tried?",
+        "citations": [
+          {
+            "page": null,
+            "ranks": {
+              "vector": 1
+            },
+            "excerpt": "For battery drain, fully charge the headphones and restart them.",
+            "version": 1,
+            "chunk_id": "bdbba711-127c-48d5-a6c2-8eac394f3885",
+            "filename": "troubleshooting.txt",
+            "source_id": "2ee657a6-6720-45fa-89b0-bf0e486894fd",
+            "citation_id": "doc:2ee657a6-6720-45fa-89b0-bf0e486894fd:1:bdbba711-127c-48d5-a6c2-8eac394f3885",
+            "source_type": "document",
+            "per_path_scores": {
+              "vector": 0.46854449902342443
+            },
+            "retrieval_paths": [
+              "vector"
+            ],
+            "missing_expiration": true
+          },
+          {
+            "page": null,
+            "ranks": {
+              "vector": 2
+            },
+            "excerpt": "Battery problems may be reviewed by a support agent. A refund or replacement requires human review.",
+            "version": 1,
+            "chunk_id": "2ae84e01-c86d-4ed2-98b5-8d658ea5c254",
+            "filename": "policy.txt",
+            "source_id": "75c83549-7df2-423e-84d8-e7cc70cfb88f",
+            "citation_id": "doc:75c83549-7df2-423e-84d8-e7cc70cfb88f:1:2ae84e01-c86d-4ed2-98b5-8d658ea5c254",
+            "source_type": "document",
+            "per_path_scores": {
+              "vector": 0.4027068018913298
+            },
+            "retrieval_paths": [
+              "vector"
+            ],
+            "missing_expiration": true
+          }
+        ],
+        "model_run_id": "a52594b1-7d6d-4533-a3f9-fb0eac028fb1",
+        "retrieval_run_id": "8e0804de-ca07-4818-94c6-fd3f3e25d056",
+        "actor_id": "c855523d-9a21-43bc-afb0-298a2ddb931c",
+        "created_at": "2026-12-02T13:39:28.538884+00:00"
+      }
+    ],
+    "decisions": [
+      {
+        "action_id": "04ea0ebc-c753-4c22-8300-75ec768e6270",
+        "revision": 1,
+        "actor_id": "c855523d-9a21-43bc-afb0-298a2ddb931c",
+        "decision": "reject",
+        "reason": "Please revise",
+        "text_hash": "8ababea80df74c84efe93ecfb81e5246246ad74e23e9ac8b3acfcfe755cd5e51",
+        "retrieval_run_id": "0b307d1b-28aa-438b-934c-165269d97588",
+        "request_id": "6fe5f71a78774bd1941e6b9a060fb0dc",
+        "idempotency_key": null,
+        "created_at": "2026-12-02T13:39:17.855926+00:00"
+      },
+      {
+        "action_id": "9aaa91e1-5fb9-4df8-9d31-720e9fec9851",
+        "revision": 2,
+        "actor_id": "c855523d-9a21-43bc-afb0-298a2ddb931c",
+        "decision": "approve",
+        "reason": null,
+        "text_hash": "8ababea80df74c84efe93ecfb81e5246246ad74e23e9ac8b3acfcfe755cd5e51",
+        "retrieval_run_id": "8e0804de-ca07-4818-94c6-fd3f3e25d056",
+        "request_id": "cf654c581d4645b292cbeb497583c7dd",
+        "idempotency_key": null,
+        "created_at": "2026-12-02T13:39:28.679943+00:00"
+      }
+    ],
+    "events": [
+      {
+        "id": "ea6f5464-72ae-437d-af38-4dfeb1e11399",
+        "event_type": "support_classified",
+        "actor_id": "c855523d-9a21-43bc-afb0-298a2ddb931c",
+        "request_id": "16a668cf345f4667a81a5a79719a9e05",
+        "previous_state": "open",
+        "next_state": "classified",
+        "metadata_json": {
+          "rule": "support-rules-1",
+          "category": "battery"
+        }
+      },
+      {
+        "id": "fe026532-c622-48ac-aa31-df1da47b74b4",
+        "event_type": "support_generation_requested",
+        "actor_id": "c855523d-9a21-43bc-afb0-298a2ddb931c",
+        "request_id": "4b28cad02f57437b8542e12095714311",
+        "previous_state": "classified",
+        "next_state": "draft_pending",
+        "metadata_json": {}
+      },
+      {
+        "id": "df27d98a-4d64-404f-a804-c609ca124d8a",
+        "event_type": "support_draft_created",
+        "actor_id": "c855523d-9a21-43bc-afb0-298a2ddb931c",
+        "request_id": "4b28cad02f57437b8542e12095714311",
+        "previous_state": "draft_pending",
+        "next_state": "awaiting_approval",
+        "metadata_json": {
+          "run": "0b307d1b-28aa-438b-934c-165269d97588",
+          "model": "1ada21d2-41e6-47ce-b3a8-e0baae6a2434",
+          "action": "04ea0ebc-c753-4c22-8300-75ec768e6270",
+          "parent": null
+        }
+      },
+      {
+        "id": "d12b0574-d089-4a36-9966-96589d888355",
+        "event_type": "support_rejected",
+        "actor_id": "c855523d-9a21-43bc-afb0-298a2ddb931c",
+        "request_id": "6fe5f71a78774bd1941e6b9a060fb0dc",
+        "previous_state": "awaiting_approval",
+        "next_state": "rejected",
+        "metadata_json": {
+          "action": "04ea0ebc-c753-4c22-8300-75ec768e6270",
+          "revision": 1
+        }
+      },
+      {
+        "id": "8190bf0a-fca2-4521-b758-6778a7938503",
+        "event_type": "support_generation_requested",
+        "actor_id": "c855523d-9a21-43bc-afb0-298a2ddb931c",
+        "request_id": "eb951f098dbc42e298d1d2b068c323f1",
+        "previous_state": "rejected",
+        "next_state": "draft_pending",
+        "metadata_json": {}
+      },
+      {
+        "id": "c5d10d80-c0a4-4ed9-b54a-aa6d242adf1d",
+        "event_type": "support_draft_created",
+        "actor_id": "c855523d-9a21-43bc-afb0-298a2ddb931c",
+        "request_id": "eb951f098dbc42e298d1d2b068c323f1",
+        "previous_state": "draft_pending",
+        "next_state": "awaiting_approval",
+        "metadata_json": {
+          "run": "8e0804de-ca07-4818-94c6-fd3f3e25d056",
+          "model": "a52594b1-7d6d-4533-a3f9-fb0eac028fb1",
+          "action": "9aaa91e1-5fb9-4df8-9d31-720e9fec9851",
+          "parent": "04ea0ebc-c753-4c22-8300-75ec768e6270"
+        }
+      },
+      {
+        "id": "54a34eb3-d533-41e2-af82-0b3433d05466",
+        "event_type": "support_approved",
+        "actor_id": "c855523d-9a21-43bc-afb0-298a2ddb931c",
+        "request_id": "cf654c581d4645b292cbeb497583c7dd",
+        "previous_state": "awaiting_approval",
+        "next_state": "approved",
+        "metadata_json": {
+          "action": "9aaa91e1-5fb9-4df8-9d31-720e9fec9851",
+          "revision": 2
+        }
+      }
+    ]
+  }
+]

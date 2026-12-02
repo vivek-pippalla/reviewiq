@@ -1,0 +1,214 @@
+{
+  "http": 200,
+  "response": {
+    "intent": "mixed",
+    "status": "answered",
+    "sql_metrics": {
+      "catalog": "overview",
+      "filters": {
+        "pipeline_version": "phase6-benchmark-1",
+        "product_ids": [
+          "d0f61176-fab4-5fdb-95ec-2aa10c5b5e39"
+        ],
+        "date_from": "2025-01-01T00:00:00Z",
+        "date_to": "2030-01-01T00:00:00Z",
+        "aspect": "comfort",
+        "category": null,
+        "mapping_version": null,
+        "bucket": "month"
+      },
+      "data_as_of": "2026-12-02T09:22:41.872231Z",
+      "query_version": "review-analytics-1",
+      "selection": "latest persisted result per review in the requested pipeline",
+      "window": "reviewed_at >= date_from AND reviewed_at < date_to; UTC buckets",
+      "rows": [
+        {
+          "metric_id": "total_reviews",
+          "value": "1",
+          "unit": "reviews",
+          "numerator": null,
+          "denominator": 1,
+          "product_id": null,
+          "aspect": null,
+          "period": null,
+          "status": "available"
+        },
+        {
+          "metric_id": "negative_reviews",
+          "value": "0",
+          "unit": "reviews",
+          "numerator": null,
+          "denominator": 1,
+          "product_id": null,
+          "aspect": null,
+          "period": null,
+          "status": "available"
+        },
+        {
+          "metric_id": "known_reviews",
+          "value": "1",
+          "unit": "reviews",
+          "numerator": null,
+          "denominator": 1,
+          "product_id": null,
+          "aspect": null,
+          "period": null,
+          "status": "available"
+        },
+        {
+          "metric_id": "unknown_reviews",
+          "value": "0",
+          "unit": "reviews",
+          "numerator": null,
+          "denominator": 1,
+          "product_id": null,
+          "aspect": null,
+          "period": null,
+          "status": "available"
+        },
+        {
+          "metric_id": "positive_reviews",
+          "value": "1",
+          "unit": "reviews",
+          "numerator": null,
+          "denominator": 1,
+          "product_id": null,
+          "aspect": null,
+          "period": null,
+          "status": "available"
+        },
+        {
+          "metric_id": "mixed_reviews",
+          "value": "0",
+          "unit": "reviews",
+          "numerator": null,
+          "denominator": 1,
+          "product_id": null,
+          "aspect": null,
+          "period": null,
+          "status": "available"
+        },
+        {
+          "metric_id": "negative_percentage",
+          "value": "0E-20",
+          "unit": "percent",
+          "numerator": 0,
+          "denominator": 1,
+          "product_id": null,
+          "aspect": null,
+          "period": null,
+          "status": "available"
+        },
+        {
+          "metric_id": "positive_percentage",
+          "value": "100.0000000000000000",
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 1,
+          "product_id": null,
+          "aspect": null,
+          "period": null,
+          "status": "available"
+        },
+        {
+          "metric_id": "mixed_percentage",
+          "value": "0E-20",
+          "unit": "percent",
+          "numerator": 0,
+          "denominator": 1,
+          "product_id": null,
+          "aspect": null,
+          "period": null,
+          "status": "available"
+        },
+        {
+          "metric_id": "average_rating",
+          "value": "4.0000000000000000",
+          "unit": "rating",
+          "numerator": null,
+          "denominator": 1,
+          "product_id": null,
+          "aspect": null,
+          "period": null,
+          "status": "available"
+        }
+      ]
+    },
+    "numeric_text": [
+      "total_reviews: 1 reviews (denominator 1)",
+      "negative_reviews: 0 reviews (denominator 1)",
+      "known_reviews: 1 reviews (denominator 1)",
+      "unknown_reviews: 0 reviews (denominator 1)",
+      "positive_reviews: 1 reviews (denominator 1)",
+      "mixed_reviews: 0 reviews (denominator 1)",
+      "negative_percentage: 0E-20 percent (denominator 1)",
+      "positive_percentage: 100.0000000000000000 percent (denominator 1)",
+      "mixed_percentage: 0E-20 percent (denominator 1)",
+      "average_rating: 4.0000000000000000 rating (denominator 1)"
+    ],
+    "qualitative_text": "Positive feedback (persisted analysis): ?The ear cushions feel soft and comfortable during long calls.?",
+    "citations": [
+      {
+        "citation_id": "review:e90e88c6-9590-55b4-a805-0f8ce664c37b",
+        "source_type": "review",
+        "source_id": "e90e88c6-9590-55b4-a805-0f8ce664c37b",
+        "product_id": "d0f61176-fab4-5fdb-95ec-2aa10c5b5e39",
+        "excerpt": "The ear cushions feel soft and comfortable during long calls.",
+        "pipeline_version": "phase6-benchmark-1",
+        "result_version": 1,
+        "retrieval_paths": [
+          "vector",
+          "lexical"
+        ],
+        "ranks": {
+          "vector": 1,
+          "lexical": 1
+        }
+      }
+    ],
+    "retrieval_run_id": "1c6ff23d-cc53-4846-b942-0f58cdaaa759",
+    "model_run_id": "284efa1d-0048-4485-b67c-112714303cb0",
+    "limitations": [
+      "Fixed question grammar; supply products, dates and aspects as typed filters.",
+      "Generated qualitative text is nonauthoritative; display numbers only from sql_metrics or numeric_text."
+    ],
+    "consulted_sources": [
+      {
+        "citation_id": "review:e90e88c6-9590-55b4-a805-0f8ce664c37b",
+        "source_type": "review",
+        "source_id": "e90e88c6-9590-55b4-a805-0f8ce664c37b",
+        "product_id": "d0f61176-fab4-5fdb-95ec-2aa10c5b5e39",
+        "excerpt": "The ear cushions feel soft and comfortable during long calls.",
+        "pipeline_version": "phase6-benchmark-1",
+        "result_version": 1,
+        "retrieval_paths": [
+          "vector",
+          "lexical"
+        ],
+        "ranks": {
+          "vector": 1,
+          "lexical": 1
+        }
+      }
+    ]
+  },
+  "persisted_hits": [
+    {
+      "ranks": {
+        "vector": 1,
+        "lexical": 1
+      },
+      "excerpt": "The ear cushions feel soft and comfortable during long calls.",
+      "source_id": "e90e88c6-9590-55b4-a805-0f8ce664c37b",
+      "product_id": "d0f61176-fab4-5fdb-95ec-2aa10c5b5e39",
+      "citation_id": "review:e90e88c6-9590-55b4-a805-0f8ce664c37b",
+      "source_type": "review",
+      "result_version": 1,
+      "retrieval_paths": [
+        "vector",
+        "lexical"
+      ],
+      "pipeline_version": "phase6-benchmark-1"
+    }
+  ]
+}

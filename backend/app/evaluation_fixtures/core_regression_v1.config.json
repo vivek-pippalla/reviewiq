@@ -1,0 +1,8 @@
+{
+  "suite_name": "core_regression_v1",
+  "suite_version": "1.0.0",
+  "rank_metrics": {"recall_at": 5, "mrr_at": 10},
+  "answer_coverage": "case-insensitive exact phrase match against cited passages; exploratory proxy only",
+  "sql": "temporary PostgreSQL tables shadow application tables; transaction rollback leaves no fixture rows",
+  "gate_policy": "exact deterministic invariants are gates; semantic quality metrics have no invented threshold"
+}

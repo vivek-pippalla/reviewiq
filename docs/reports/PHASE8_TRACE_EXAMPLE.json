@@ -1,0 +1,40 @@
+{
+  "example_type": "mocked_provider_call_persisted_in_disposable_db",
+  "test": "test_support_provider_success_and_invalid_response_traces",
+  "provider_is_mocked": true,
+  "database": "uniquely named disposable PostgreSQL database, dropped after test",
+  "attempts": [
+    {
+      "request_id": "11d65bf15d19464fa3efd5d8130cb59e",
+      "retrieval_run_id": "0b9d845e-abb3-45c1-8a32-754d7a8db15c",
+      "model_run_id": "b3acc9d2-2f0e-4e16-b085-ba289b76c0b5",
+      "task": "support_draft",
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "model_version": "qwen2.5:3b",
+      "prompt_version": "support-1",
+      "prompt_sha256": "50d3cf224acefbe0a049c596c8826340025cb0fbc6f6670a5bf3ede0d98eeb70",
+      "provider_reported_input_tokens": 21,
+      "provider_reported_output_tokens": 7,
+      "locally_measured_latency_ms": 10,
+      "status": "succeeded",
+      "redacted_error": null
+    },
+    {
+      "request_id": "ad035e25214748efa059c9ba51ca908a",
+      "retrieval_run_id": "029ce1db-3af1-4e41-878d-5b2accb77ade",
+      "model_run_id": "673df9f1-d35d-4311-92e9-32f170674dec",
+      "task": "support_draft",
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "model_version": "qwen2.5:3b",
+      "prompt_version": "support-1",
+      "prompt_sha256": "50d3cf224acefbe0a049c596c8826340025cb0fbc6f6670a5bf3ede0d98eeb70",
+      "provider_reported_input_tokens": 13,
+      "provider_reported_output_tokens": 2,
+      "locally_measured_latency_ms": 2,
+      "status": "failed",
+      "redacted_error": "provider_call_or_output_validation_failed"
+    }
+  ]
+}

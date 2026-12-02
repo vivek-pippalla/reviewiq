@@ -1,0 +1,23 @@
+{
+  "dataset_id": "reviewiq-phase6-synthetic-retrieval-v1",
+  "description": "Frozen synthetic customer reviews with hand-authored relevance judgments for deterministic retrieval smoke benchmarking.",
+  "products": ["headphones-a", "speaker-b"],
+  "reviews": [
+    {"id": "a-battery-1", "product": "headphones-a", "text": "The headphones battery drains after about two hours, even when fully charged.", "label": "negative", "aspects": ["battery"]},
+    {"id": "a-battery-2", "product": "headphones-a", "text": "Battery life is poor; I need to recharge these headphones every afternoon.", "label": "negative", "aspects": ["battery"]},
+    {"id": "a-battery-3", "product": "headphones-a", "text": "The charge lasts all day and the battery indicator is accurate.", "label": "positive", "aspects": ["battery"]},
+    {"id": "a-comfort-1", "product": "headphones-a", "text": "The ear cushions feel soft and comfortable during long calls.", "label": "positive", "aspects": ["comfort"]},
+    {"id": "a-audio-1", "product": "headphones-a", "text": "Music sounds clear, with balanced bass and crisp vocals.", "label": "positive", "aspects": ["sound"]},
+    {"id": "a-battery-4", "product": "headphones-a", "text": "The battery will not hold a charge and shuts off before my commute ends.", "label": "negative", "aspects": ["battery"]},
+    {"id": "b-battery-1", "product": "speaker-b", "text": "This speaker battery runs out quickly and needs frequent charging.", "label": "negative", "aspects": ["battery"]},
+    {"id": "b-audio-1", "product": "speaker-b", "text": "The portable speaker has clear sound and surprisingly deep bass.", "label": "positive", "aspects": ["sound"]},
+    {"id": "b-setup-1", "product": "speaker-b", "text": "Bluetooth setup was simple and pairing took less than a minute.", "label": "positive", "aspects": ["setup"]},
+    {"id": "b-battery-2", "product": "speaker-b", "text": "After a full charge, this speaker plays for many hours.", "label": "positive", "aspects": ["battery"]}
+  ],
+  "queries": [
+    {"id": "headphones-battery-drain", "product": "headphones-a", "query": "headphones battery drains quickly", "relevant": ["a-battery-1", "a-battery-2", "a-battery-4"]},
+    {"id": "speaker-battery-runtime", "product": "speaker-b", "query": "speaker battery charge runtime", "relevant": ["b-battery-1", "b-battery-2"]},
+    {"id": "headphones-comfort", "product": "headphones-a", "query": "comfortable ear cushions for long calls", "relevant": ["a-comfort-1"]},
+    {"id": "speaker-bluetooth-setup", "product": "speaker-b", "query": "easy bluetooth pairing setup", "relevant": ["b-setup-1"]}
+  ]
+}

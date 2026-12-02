@@ -1,0 +1,259 @@
+{
+  "http": 200,
+  "response": {
+    "intent": "mixed",
+    "status": "answered",
+    "sql_metrics": {
+      "catalog": "overview",
+      "filters": {
+        "pipeline_version": "phase6-benchmark-1",
+        "product_ids": [
+          "0e6ea177-7cec-56d9-ad82-82c6b7a4fa39"
+        ],
+        "date_from": "2025-01-01T00:00:00Z",
+        "date_to": "2030-01-01T00:00:00Z",
+        "aspect": "battery",
+        "category": null,
+        "mapping_version": null,
+        "bucket": "month"
+      },
+      "data_as_of": "2026-12-02T09:22:37.197251Z",
+      "query_version": "review-analytics-1",
+      "selection": "latest persisted result per review in the requested pipeline",
+      "window": "reviewed_at >= date_from AND reviewed_at < date_to; UTC buckets",
+      "rows": [
+        {
+          "metric_id": "total_reviews",
+          "value": "2",
+          "unit": "reviews",
+          "numerator": null,
+          "denominator": 2,
+          "product_id": null,
+          "aspect": null,
+          "period": null,
+          "status": "available"
+        },
+        {
+          "metric_id": "negative_reviews",
+          "value": "1",
+          "unit": "reviews",
+          "numerator": null,
+          "denominator": 2,
+          "product_id": null,
+          "aspect": null,
+          "period": null,
+          "status": "available"
+        },
+        {
+          "metric_id": "known_reviews",
+          "value": "2",
+          "unit": "reviews",
+          "numerator": null,
+          "denominator": 2,
+          "product_id": null,
+          "aspect": null,
+          "period": null,
+          "status": "available"
+        },
+        {
+          "metric_id": "unknown_reviews",
+          "value": "0",
+          "unit": "reviews",
+          "numerator": null,
+          "denominator": 2,
+          "product_id": null,
+          "aspect": null,
+          "period": null,
+          "status": "available"
+        },
+        {
+          "metric_id": "positive_reviews",
+          "value": "1",
+          "unit": "reviews",
+          "numerator": null,
+          "denominator": 2,
+          "product_id": null,
+          "aspect": null,
+          "period": null,
+          "status": "available"
+        },
+        {
+          "metric_id": "mixed_reviews",
+          "value": "0",
+          "unit": "reviews",
+          "numerator": null,
+          "denominator": 2,
+          "product_id": null,
+          "aspect": null,
+          "period": null,
+          "status": "available"
+        },
+        {
+          "metric_id": "negative_percentage",
+          "value": "50.0000000000000000",
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 2,
+          "product_id": null,
+          "aspect": null,
+          "period": null,
+          "status": "available"
+        },
+        {
+          "metric_id": "positive_percentage",
+          "value": "50.0000000000000000",
+          "unit": "percent",
+          "numerator": 1,
+          "denominator": 2,
+          "product_id": null,
+          "aspect": null,
+          "period": null,
+          "status": "available"
+        },
+        {
+          "metric_id": "mixed_percentage",
+          "value": "0E-20",
+          "unit": "percent",
+          "numerator": 0,
+          "denominator": 2,
+          "product_id": null,
+          "aspect": null,
+          "period": null,
+          "status": "available"
+        },
+        {
+          "metric_id": "average_rating",
+          "value": "4.0000000000000000",
+          "unit": "rating",
+          "numerator": null,
+          "denominator": 2,
+          "product_id": null,
+          "aspect": null,
+          "period": null,
+          "status": "available"
+        }
+      ]
+    },
+    "numeric_text": [
+      "total_reviews: 2 reviews (denominator 2)",
+      "negative_reviews: 1 reviews (denominator 2)",
+      "known_reviews: 2 reviews (denominator 2)",
+      "unknown_reviews: 0 reviews (denominator 2)",
+      "positive_reviews: 1 reviews (denominator 2)",
+      "mixed_reviews: 0 reviews (denominator 2)",
+      "negative_percentage: 50.0000000000000000 percent (denominator 2)",
+      "positive_percentage: 50.0000000000000000 percent (denominator 2)",
+      "mixed_percentage: 0E-20 percent (denominator 2)",
+      "average_rating: 4.0000000000000000 rating (denominator 2)"
+    ],
+    "qualitative_text": "Negative feedback (persisted analysis): ?This speaker battery runs out quickly and needs frequent charging.?\nPositive feedback (persisted analysis): ?After a full charge, this speaker plays for many hours.?",
+    "citations": [
+      {
+        "citation_id": "review:8a3bec5f-23f8-5ab8-8c01-55f0a92106c6",
+        "source_type": "review",
+        "source_id": "8a3bec5f-23f8-5ab8-8c01-55f0a92106c6",
+        "product_id": "0e6ea177-7cec-56d9-ad82-82c6b7a4fa39",
+        "excerpt": "This speaker battery runs out quickly and needs frequent charging.",
+        "pipeline_version": "phase6-benchmark-1",
+        "result_version": 1,
+        "retrieval_paths": [
+          "vector",
+          "lexical"
+        ],
+        "ranks": {
+          "vector": 1,
+          "lexical": 1
+        }
+      },
+      {
+        "citation_id": "review:653d688c-f168-5433-a898-780915b014cd",
+        "source_type": "review",
+        "source_id": "653d688c-f168-5433-a898-780915b014cd",
+        "product_id": "0e6ea177-7cec-56d9-ad82-82c6b7a4fa39",
+        "excerpt": "After a full charge, this speaker plays for many hours.",
+        "pipeline_version": "phase6-benchmark-1",
+        "result_version": 1,
+        "retrieval_paths": [
+          "vector"
+        ],
+        "ranks": {
+          "vector": 2
+        }
+      }
+    ],
+    "retrieval_run_id": "72d347e7-bf6c-42dc-898d-5821bda068bf",
+    "model_run_id": "61440033-5478-40ea-aab5-5c11bcd489af",
+    "limitations": [
+      "Fixed question grammar; supply products, dates and aspects as typed filters.",
+      "Generated qualitative text is nonauthoritative; display numbers only from sql_metrics or numeric_text."
+    ],
+    "consulted_sources": [
+      {
+        "citation_id": "review:8a3bec5f-23f8-5ab8-8c01-55f0a92106c6",
+        "source_type": "review",
+        "source_id": "8a3bec5f-23f8-5ab8-8c01-55f0a92106c6",
+        "product_id": "0e6ea177-7cec-56d9-ad82-82c6b7a4fa39",
+        "excerpt": "This speaker battery runs out quickly and needs frequent charging.",
+        "pipeline_version": "phase6-benchmark-1",
+        "result_version": 1,
+        "retrieval_paths": [
+          "vector",
+          "lexical"
+        ],
+        "ranks": {
+          "vector": 1,
+          "lexical": 1
+        }
+      },
+      {
+        "citation_id": "review:653d688c-f168-5433-a898-780915b014cd",
+        "source_type": "review",
+        "source_id": "653d688c-f168-5433-a898-780915b014cd",
+        "product_id": "0e6ea177-7cec-56d9-ad82-82c6b7a4fa39",
+        "excerpt": "After a full charge, this speaker plays for many hours.",
+        "pipeline_version": "phase6-benchmark-1",
+        "result_version": 1,
+        "retrieval_paths": [
+          "vector"
+        ],
+        "ranks": {
+          "vector": 2
+        }
+      }
+    ]
+  },
+  "persisted_hits": [
+    {
+      "ranks": {
+        "vector": 1,
+        "lexical": 1
+      },
+      "excerpt": "This speaker battery runs out quickly and needs frequent charging.",
+      "source_id": "8a3bec5f-23f8-5ab8-8c01-55f0a92106c6",
+      "product_id": "0e6ea177-7cec-56d9-ad82-82c6b7a4fa39",
+      "citation_id": "review:8a3bec5f-23f8-5ab8-8c01-55f0a92106c6",
+      "source_type": "review",
+      "result_version": 1,
+      "retrieval_paths": [
+        "vector",
+        "lexical"
+      ],
+      "pipeline_version": "phase6-benchmark-1"
+    },
+    {
+      "ranks": {
+        "vector": 2
+      },
+      "excerpt": "After a full charge, this speaker plays for many hours.",
+      "source_id": "653d688c-f168-5433-a898-780915b014cd",
+      "product_id": "0e6ea177-7cec-56d9-ad82-82c6b7a4fa39",
+      "citation_id": "review:653d688c-f168-5433-a898-780915b014cd",
+      "source_type": "review",
+      "result_version": 1,
+      "retrieval_paths": [
+        "vector"
+      ],
+      "pipeline_version": "phase6-benchmark-1"
+    }
+  ]
+}
