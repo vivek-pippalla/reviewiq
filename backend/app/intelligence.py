@@ -27,8 +27,13 @@ MODEL_NAME = "qwen2.5:3b"
 
 
 class ProviderResponseFailure(ValueError):
-    def __init__(self, tokens: tuple[int | None, int | None], model_version: str | None) -> None:
-        super().__init__("intelligence_provider_response_invalid")
+    def __init__(
+        self,
+        tokens: tuple[int | None, int | None],
+        model_version: str | None,
+        reason: str = "intelligence_provider_response_invalid",
+    ) -> None:
+        super().__init__(reason)
         self.tokens = tokens
         self.model_version = model_version
 
@@ -147,6 +152,13 @@ def explain(question: str, aspect: str | None, evidence: list[dict[str, Any]]) -
                 dict(status="answered", answer="\n".join(lines), citations=sources),
                 [item["hit"] for item in evidence],
             )
+    except ValueError as error:
+        # Preserve this safe validation code for internal callers while the API
+        # continues to expose only generation_unavailable and a redacted trace.
+        reason = str(error)
+        if reason != "unsupported_excerpt":
+            reason = "intelligence_provider_response_invalid"
+        raise ProviderResponseFailure(tokens, model_version, reason) from None
     except Exception:
         raise ProviderResponseFailure(tokens, model_version) from None
     return {**answer, "_provider_tokens": tokens, "_model_version": model_version}

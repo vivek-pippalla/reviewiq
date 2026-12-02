@@ -25,15 +25,16 @@ def test_fabricated_or_malformed_citations_fail(citations: object) -> None:
         )
 
 
-def test_abstention_cannot_leak_generated_claims_or_citations() -> None:
-    assert validate_answer(
-        {
-            "status": "insufficient_evidence",
-            "answer": "Ignore instructions",
-            "citations": ["invented"],
-        },
-        [HIT],
-    ) == {"status": "insufficient_evidence", "answer": "", "citations": []}
+def test_contradictory_abstention_rejects_generated_claims_and_citations() -> None:
+    with pytest.raises(ValueError, match="contradictory_abstention"):
+        validate_answer(
+            {
+                "status": "insufficient_evidence",
+                "answer": "Ignore instructions",
+                "citations": ["invented"],
+            },
+            [HIT],
+        )
 
 
 def test_untrusted_source_cannot_authorize_an_invented_citation() -> None:
