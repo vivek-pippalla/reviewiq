@@ -16,6 +16,17 @@ from app import support
 from app.document_work import run_document
 
 
+def test_edit_preserves_exact_passages_with_boundary_newlines():
+    passages = ["First exact source passage.\n", "\nSecond exact source passage.\n"]
+    evidence = "\n\n".join(passages)
+    draft = f"{support.OPENINGS[0]}\n\n{evidence}\n\n{support.CLOSINGS[0]}"
+
+    assert support.preserves_exact_passages(draft, passages)
+    reordered = f"{support.OPENINGS[1]}\n\n{passages[1]}\n\n{passages[0]}\n\n{support.CLOSINGS[1]}"
+    assert support.preserves_exact_passages(reordered, passages)
+    assert not support.preserves_exact_passages(draft.replace("First", "Changed"), passages)
+
+
 @pytest.fixture
 def workflow(context, monkeypatch):  # noqa: F811
     client, engine, product, other, admin, reader = context

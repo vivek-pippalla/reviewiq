@@ -1,0 +1,2 @@
+external_review_id,product_external_id,review_text,rating,reviewed_at,source
+demo-review-p9-index-001,headphones-a,"The battery drains within three hours and requires frequent charging.",2,2026-01-15T10:00:00+00:00,synthetic-demo

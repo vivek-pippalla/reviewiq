@@ -10,7 +10,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app.db import make_engine
-from app.evaluation import prompt_hashes, run_core_suite
+from app.evaluation import prompt_hashes, run_core_suite, run_failure_demo
 from app.settings import Settings
 
 logger = logging.getLogger(__name__)
@@ -100,7 +100,11 @@ def _complete(engine: Engine, job_id: UUID, token: UUID, run_id: UUID) -> bool:
         )
         if run is None:
             return False
-        result = run_core_suite(db)
+        result = (
+            run_failure_demo(db)
+            if run["suite_name"] == "core_regression_v1_failure_demo"
+            else run_core_suite(db)
+        )
         descriptor = result["descriptor"]
         if any(
             descriptor[key] != run[column]

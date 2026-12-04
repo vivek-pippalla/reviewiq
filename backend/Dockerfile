@@ -1,17 +1,19 @@
 FROM python:3.11.15-slim-bookworm AS backend-runtime
 COPY --from=ghcr.io/astral-sh/uv:0.10.6 /uv /usr/local/bin/uv
-WORKDIR /srv/reviewiq
+WORKDIR /srv/reviewiq/backend
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 UV_PYTHON_DOWNLOADS=never
-COPY pyproject.toml uv.lock ./
+COPY backend/pyproject.toml backend/uv.lock ./
 RUN uv sync --locked --no-dev --no-install-project \
     && useradd --create-home --uid 10001 reviewiq \
     && mkdir -p /var/cache/reviewiq/huggingface /var/lib/reviewiq/uploads \
     && chown -R reviewiq:reviewiq /var/cache/reviewiq /var/lib/reviewiq \
     && chmod 700 /var/lib/reviewiq/uploads
-ENV PATH="/srv/reviewiq/.venv/bin:$PATH"
+ENV PATH="/srv/reviewiq/backend/.venv/bin:$PATH"
+COPY backend/scripts/phase6_benchmark_fixture.json ./scripts/phase6_benchmark_fixture.json
+COPY docs/reports/PHASE6_RETRIEVAL_BENCHMARK.json /srv/reviewiq/docs/reports/PHASE6_RETRIEVAL_BENCHMARK.json
 
 FROM backend-runtime AS nlp-dependencies
-COPY requirements-nlp.txt ./
+COPY backend/requirements-nlp.txt ./
 # Constrain every existing backend dependency to the tested lock during resolution.
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv export --locked --no-dev --no-hashes --format requirements-txt > /tmp/backend-constraints.txt \
@@ -27,15 +29,17 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     && uv pip check --python .venv/bin/python
 
 FROM api-embeddings AS api
-COPY app ./app
-COPY alembic.ini ./
-COPY migrations ./migrations
+COPY backend/app ./app
+COPY backend/alembic.ini ./
+COPY backend/migrations ./migrations
 USER reviewiq
+RUN python -c "from app.evaluation import suite_descriptor; print(suite_descriptor())"
 CMD ["uvicorn", "app.main:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--no-access-log", "--log-config", "app/logging.json"]
 
 FROM nlp-dependencies AS nlp-worker
-COPY app ./app
-COPY alembic.ini ./
-COPY migrations ./migrations
+COPY backend/app ./app
+COPY backend/alembic.ini ./
+COPY backend/migrations ./migrations
 USER reviewiq
+RUN python -c "from app.evaluation import suite_descriptor; print(suite_descriptor())"
 CMD ["python", "-m", "app.worker", "run"]

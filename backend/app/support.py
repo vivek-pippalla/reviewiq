@@ -81,6 +81,39 @@ def order_guard_status(candidate_count: int, product_matches: bool, order_verifi
     return "applicable"
 
 
+def _matches_exact_passages(text: str, passages: list[str]) -> bool:
+    if not passages:
+        return text == ""
+    for index, passage in enumerate(passages):
+        if not passage or not text.startswith(passage):
+            continue
+        remainder = text[len(passage) :]
+        if len(passages) > 1:
+            if not remainder.startswith("\n\n"):
+                continue
+            remainder = remainder[2:]
+        remaining_passages = passages[:index] + passages[index + 1 :]
+        if _matches_exact_passages(remainder, remaining_passages):
+            return True
+    return False
+
+
+def preserves_exact_passages(text: str, passages: list[str]) -> bool:
+    """Check framing and exact evidence blocks without splitting passage newlines."""
+    for opening in OPENINGS:
+        prefix = opening + "\n\n"
+        if not text.startswith(prefix):
+            continue
+        for closing in CLOSINGS:
+            suffix = "\n\n" + closing
+            if len(text) < len(prefix) + len(suffix) or not text.endswith(suffix):
+                continue
+            evidence = text[len(prefix) : len(text) - len(suffix)]
+            if _matches_exact_passages(evidence, passages):
+                return True
+    return False
+
+
 def staff(user: Authenticated) -> User:
     if user.role not in {"support", "admin"}:
         raise HTTPException(403)
@@ -560,13 +593,8 @@ def edit(
     t = ticket(db, id, True)
     a = current(db, t, action_id, data.expected_revision)
     prepare(db, t, a["citations"])
-    # Preserve complete sourced passages; human editors can reorder them and change framing.
-    paragraphs = data.text.split("\n\n")
-    if (
-        paragraphs[0] not in OPENINGS
-        or paragraphs[-1] not in CLOSINGS
-        or sorted(paragraphs[1:-1]) != sorted(h["excerpt"] for h in a["citations"])
-    ):
+    # Preserve complete sourced passages, including their original boundary whitespace.
+    if not preserves_exact_passages(data.text, [hit["excerpt"] for hit in a["citations"]]):
         raise HTTPException(422, detail="unsupported_edit")
     db.execute(
         text("UPDATE support_actions SET status='superseded' WHERE id=:id"), dict(id=action_id)

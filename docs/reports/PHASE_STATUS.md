@@ -2,7 +2,7 @@
 
 **Status source:** This file is authoritative for explicit phase approvals and blockers. Decision records in `BUILD_PLAN.md` or `ARCHITECTURE_DECISIONS.md` do not, by themselves, authorize implementation. Only phases/subphases explicitly marked approved here may be implemented, and only within their listed scope. Unresolved evidence does not block independent work unless it is a stated prerequisite.
 
-**Last updated:** 2026-12-02
+**Last updated:** 2026-12-04
 
 | Phase | Status | Approval / blockers |
 |---|---|---|
@@ -17,6 +17,11 @@
 | Phase 6 - Customer intelligence and hybrid review retrieval | **COMPLETE / DEVELOPER APPROVED (2026-12-02)** | Developer accepted the redesigned extractive answer architecture and its documented limitations. See [validation evidence](TEST_REPORT.md#phase-6-database-first-qualitative-verification) and [Phase 8 evaluation items](../development/IMPLEMENTATION_PLAN.md#phase-8-evaluation-items-from-phase-6). |
 | Phase 7 - Support operations copilot | **COMPLETE / DEVELOPER APPROVED (2026-12-02)** | Developer accepted the support workflow and documented limitations. Validation evidence and Phase 8 evaluation items are recorded in [TEST_REPORT.md](TEST_REPORT.md#phase-7-support-verification---2026-12-02) and [IMPLEMENTATION_PLAN.md](../development/IMPLEMENTATION_PLAN.md#phase-8-evaluation-items-from-phase-7). |
 | Phase 8 - Evaluation, LLMOps and observability | **COMPLETE / DEVELOPER APPROVED (2026-12-02)** | Developer accepted the technical implementation and documented evaluation limitations on 2026-12-02 after the focused suite passed against disposable PostgreSQL/Redis and an authenticated API/RQ run persisted 48/48 deterministic checks. Independent human quality assessments remain pending as recorded below. |
+| Phase 9 - Frontend and end-to-end integration | **ACCEPT (2026-12-04)** | Developer confirmed the remaining manual browser checks. Full locked strict mypy, Ruff and the default test gates passed. See [final acceptance evidence](TEST_REPORT.md#final-phase-9-acceptance-evidence-2026-12-04). |
+
+## Phase 9 verification in progress — 2026-12-03
+
+The developer authorized resuming verification of the existing frontend. Support revision handling, Evaluation, Operations, session expiry, keyboard operation, narrow layout and the final complete walkthrough remain open. Developer acceptance is pending.
 
 ## Phase 4A approved scope
 
@@ -157,3 +162,51 @@ The developer's current-session instruction authorizes Phase 8 implementation fo
 Implemented the single frozen `core_regression_v1` scorer suite, PostgreSQL `evaluation_runs` migration, authenticated submission/history/monitoring APIs, and whole-suite Redis/RQ execution through the shared `kind=evaluation` ledger. Added synthetic support/citation/SQL fixtures, reused the saved Phase 6 retrieval and answer evidence, and recorded the label rubric, model card, baseline scorer outputs and a clearly marked mocked trace contract example. Provider call paths record provider/model, prompt version/hash, provider-reported token usage when present, local latency, status and sanitized errors.
 
 Verification: all 14 focused Phase 8 tests passed with no skips. An authenticated POST created job `99b6970a-c814-4dd2-8e1f-a12f777e2061` and run `24caf15a-6630-4139-a740-f5e2c10f4d34`; Redis/RQ execution succeeded with 48/48 checks and zero failures. Tests verified required/unique job linkage, wrong-kind rejection, duplicate submission conflict, no ingestion counters/records, retry and terminal failure reconciliation, provider trace fields/redaction, and invalid-citation failure detection. Repository-wide Ruff lint/format checks and mypy passed; the four prior formatting findings were fixed with formatting-only changes. The integration database was disposable and dropped after verification. The developer accepted the Phase 8 technical implementation and its documented limitations on 2026-12-02. Independent ABSA aspect/sentiment accuracy, ticket/policy accuracy, answer-theme adjudication, support draft usefulness, overall sentiment and summarization quality remain pending where independently annotated human evidence is unavailable. See [PHASE8_BASELINE.md](PHASE8_BASELINE.md), [MODEL_CARD.md](../ai/MODEL_CARD.md), and [TEST_REPORT.md](TEST_REPORT.md#phase-8-implementation-and-verification---2026-12-02).
+
+Phase 9 support follow-up on 2026-12-03 corrected missing framing guidance and generic edit error reporting. Four focused regressions pass. Blank optional external ticket ID failure remains unresolved pending a captured failing payload. Manual acceptance and final walkthrough remain pending.
+
+Phase 9 evaluation packaging follow-up on 2026-12-03 resolved missing frozen retrieval fixtures in both images. Both rebuilt services are healthy and their runtime suite descriptors match the workspace hashes. Ready for developer manual evaluation submission. Phase 9 acceptance remains pending.
+
+Phase 9 final verification on 2026-12-03: developer reports all seven pages and required manual support, evaluation, operations, keyboard and narrow viewport journeys passed. Focused regressions passed for approval response/replay, blank optional ticket ID, error codes, citation preservation and JWT validation. All 10 disposable demo reviews were indexed using the existing bounded worker command. The frontend still has no indexing enqueue/status operation, no global audit-event browsing API, and no intentionally failing evaluation fixture in its UI. These gaps are explicit in TEST_REPORT.md and DEMO_GUIDE.md. Phase 9 remains HOLD until the developer resolves those original prompt criteria. No Phase 10 work began.
+
+
+## Phase 9 acceptance gaps implemented ? 2026-12-03
+
+The previously identified review indexing, global audit browsing and failed evaluation demonstration gaps are implemented. A new additive migration adds the bounded `review_index` ledger kind and result count. API and worker images were rebuilt in the existing disposable project with named volumes preserved; the migration applied successfully, and both container suite descriptors retain the frozen core hashes.
+
+Three new PostgreSQL-backed focused tests pass: indexing enqueue/duplicate prevention/worker count/cited retrieval, admin-only filtered and redacted audit listing, and persisted controlled evaluation failure separate from `core_regression_v1`. Repository Ruff lint and formatting pass. Prior Phase 9 security/session/error-code evidence remains recorded in TEST_REPORT.md.
+
+**Status: HOLD.** The actual new Streamlit screens have not been browser-verified and no new screenshots have been captured because Computer Use initialization failed with `OS error 2`. The existing 14 screenshots remain unchanged. The required mypy gate also remains unresolved: available local environments are incomplete or have the Python-target/NumPy-stub mismatch and existing typing failures documented in TEST_REPORT.md. No Phase 10 work began; no commit or push was made.
+
+| Acceptance area | Current evidence | Status |
+| --- | --- | --- |
+| Review indexing | Focused DB/RQ integration; 20 maximum; duplicate active job rejected; persisted count and citation verified | Implemented; browser check pending |
+| Global audit timeline | Focused API integration confirms administrator authorization, filter, actor/resource identity and metadata redaction | Implemented; browser check pending |
+| Failed evaluation demonstration | Separate fixed fixture/suite; one failed check persisted; frozen core descriptor unchanged | Implemented; browser check pending |
+| Prior session/security/error behaviors | Earlier JWT, session, role, sign-out and `unsupported_edit` evidence in TEST_REPORT.md; not repeated | Existing evidence |
+| Lint/format | Repository Ruff lint and formatting | Pass |
+| Mypy | Supported locked environment unavailable; details in TEST_REPORT.md | Pending |
+| Screenshot evidence | 14 prior images preserved; 3 new feature captures not yet made | Pending |
+| Final Phase 9 acceptance | Browser and mypy gates remain | **HOLD** |
+
+
+### Traceability to the original Phase 9 acceptance criteria
+
+| Original criterion area | Evidence and current status |
+| --- | --- |
+| One Streamlit UI exposes all 11 demo journeys | Previous developer walkthrough evidence covers the original pages and flows. The new indexing, audit and failure-demo controls are implemented but not browser-checked. | Partial |
+| Backend outcomes, typed SQL values and numeric authority | Previously manually verified and covered by existing API/UI tests; no metrics path changed here. | Pass on existing evidence |
+| API RBAC and session isolation; no rerun duplicate writes | Prior JWT, role, session-state and idempotency evidence remains. New endpoints are admin-gated and indexing active jobs are unique. | Pass on existing evidence; new screens pending |
+| Errors remain visible and sanitized | Existing `unsupported_edit` and generic exception handling evidence remains; new job failures expose stable safe codes. | Pass on existing evidence |
+| Exact-text ticket approvals, rejection history, linked revisions and audit | Previously manually verified; append-only audit schema unchanged. Global listing is newly implemented and its API test passes. | Pass on existing evidence; new UI pending |
+| Narrow screens usable | Developer previously verified the existing narrow layout; new admin tables/forms have not had a narrow viewport check. | Partial |
+| Screenshots and UI/API tests | 14 historical screenshots are preserved; 3 relevant new captures and browser evidence are pending. Focused new API integration tests pass. | Partial |
+| Developer can complete the acceptance journey from browser without hidden APIs | New workflows are accessible in UI, but no real-browser check has been completed for them. | Pending |
+
+The original prompt's approval gate therefore remains open.
+
+## Final Phase 9 decision (2026-12-04)
+
+**ACCEPT.** The final developer browser confirmation, four additional screenshot captures and the locked Python 3.10 strict mypy result close the earlier HOLD. The delivered UI covers the 11-step demo, including successful indexing, a newly enriched review citation, the global audit timeline and the separate controlled failure. The frozen regression result remains 48 passed and zero failed. No Phase 9 blockers remain. The decision applies only to Phase 9.
+
+The [final test report](TEST_REPORT.md#final-phase-9-acceptance-evidence-2026-12-04) records the gates, skips, changed files and inherited limitations. The [screenshot index](../../frontend/demo/screenshots/README.md) lists the 18 retained captures.

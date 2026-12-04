@@ -19,6 +19,7 @@ from starlette.exceptions import HTTPException
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from app.analytics import router as analytics_router
+from app.audit_api import router as audit_router
 from app.db import make_engine
 from app.document_api import router as document_router
 from app.enrichment_api import router as enrichment_router
@@ -146,6 +147,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(document_router)
     app.include_router(knowledge_router)
     app.include_router(analytics_router)
+    app.include_router(audit_router)
     app.include_router(review_retrieval_router)
     app.include_router(intelligence_router)
     app.include_router(evaluation_router)
@@ -187,7 +189,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.exception_handler(HTTPException)
     async def http_error(request: Request, exc: HTTPException) -> JSONResponse:
-        response = error_response(request, exc.status_code, f"http_{exc.status_code}")
+        code = "unsupported_edit" if exc.detail == "unsupported_edit" else f"http_{exc.status_code}"
+        response = error_response(request, exc.status_code, code)
         if exc.headers:
             response.headers.update(exc.headers)
         return response

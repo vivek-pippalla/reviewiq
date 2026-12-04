@@ -112,6 +112,62 @@ def suite_descriptor() -> dict[str, str]:
     }
 
 
+def failure_demo_descriptor() -> dict[str, str]:
+    """Identity for one fixed, repository-controlled failing demonstration fixture."""
+    fixture = FIXTURE_DIR / "failure_demo_v1.json"
+    core = suite_descriptor()
+    return {
+        **core,
+        "suite_name": "core_regression_v1_failure_demo",
+        "suite_version": "1.0.0-demo.1",
+        "dataset_hash": _file_hash(fixture),
+    }
+
+
+def run_failure_demo(db: Session) -> dict[str, Any]:
+    """Score the fixed demonstration mismatch; never executes caller-provided fixtures."""
+    fixture = _read_json(FIXTURE_DIR / "failure_demo_v1.json")
+    descriptor = failure_demo_descriptor()
+    matched = fixture["expected"] == fixture["observed"]
+    metrics = {
+        "suite_name": descriptor["suite_name"],
+        "suite_version": descriptor["suite_version"],
+        "demonstration": True,
+        "gate_passed": matched,
+        "case_count": 1,
+        "gate_passed_count": int(matched),
+        "gate_failed_count": int(not matched),
+        "failed_cases": []
+        if matched
+        else [
+            {
+                "case_id": fixture["check_id"],
+                "task": "controlled_failure_demonstration",
+                "expected": fixture["expected"],
+                "actual": fixture["observed"],
+                "diagnostic": fixture["diagnostic"],
+            }
+        ],
+        "fixture_id": fixture["fixture_id"],
+        "hashes": {"dataset_sha256": descriptor["dataset_hash"]},
+    }
+    version_row = db.execute(text("SELECT version()")).scalar_one()
+    return {
+        "metrics": metrics,
+        "case_count": 1,
+        "passed_count": int(matched),
+        "failed_count": int(not matched),
+        "environment": {
+            "python": sys.version.split()[0],
+            "platform": platform.system() + " " + platform.release(),
+            "postgresql": str(version_row).split(",", maxsplit=1)[0],
+            "runner": "reviewiq-controlled-failure-demo-v1",
+            "diagnostic": "Fixed demonstration fixture; no customer input or runtime fault injection.",
+        },
+        "descriptor": descriptor,
+    }
+
+
 def _read_json(path: Path) -> dict[str, Any]:
     _file_hash(path)
     try:

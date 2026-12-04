@@ -1,0 +1,3 @@
+Synthetic demonstration policy. This text is authored only for a local product demo.
+
+Warranty coverage requires a support agent to review the product and order details. A warranty request does not guarantee a replacement, refund, or eligibility. The customer should provide the order reference and describe the issue. The support team checks the purchase date, product match, warranty dates, and current policy before deciding.

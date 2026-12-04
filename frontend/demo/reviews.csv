@@ -1,0 +1,13 @@
+external_review_id,product_external_id,review_text,rating,reviewed_at,source
+demo-review-a1,headphones-a,"The headphones battery drains after about two hours, even when fully charged.",2,2026-01-03T10:00:00+00:00,synthetic-demo
+demo-review-a2,headphones-a,"Battery life is poor; I need to recharge these headphones every afternoon.",2,2026-01-10T10:00:00+00:00,synthetic-demo
+demo-review-a3,headphones-a,"The charge lasts all day and the battery indicator is accurate.",5,2026-01-15T10:00:00+00:00,synthetic-demo
+demo-review-a4,headphones-a,"The ear cushions feel soft and comfortable during long calls.",5,2026-02-02T10:00:00+00:00,synthetic-demo
+demo-review-a5,headphones-a,"Music sounds clear, with balanced bass and crisp vocals.",4,2026-02-11T10:00:00+00:00,synthetic-demo
+demo-review-a6,headphones-a,"The battery will not hold a charge and shuts off before my commute ends.",1,2026-02-19T10:00:00+00:00,synthetic-demo
+demo-review-b1,speaker-b,"This speaker battery runs out quickly and needs frequent charging.",2,2026-01-06T10:00:00+00:00,synthetic-demo
+demo-review-b2,speaker-b,"The portable speaker has clear sound and surprisingly deep bass.",5,2026-01-19T10:00:00+00:00,synthetic-demo
+demo-review-b3,speaker-b,"Bluetooth setup was simple and pairing took less than a minute.",5,2026-02-04T10:00:00+00:00,synthetic-demo
+demo-review-b4,speaker-b,"After a full charge, this speaker plays for many hours.",4,2026-02-15T10:00:00+00:00,synthetic-demo
+demo-review-a1,headphones-a,"The headphones battery drains after about two hours, even when fully charged.",2,2026-01-03T10:00:00+00:00,synthetic-demo
+demo-review-invalid,headphones-a,"This row is intentionally rejected because its rating is outside the allowed range.",8,2026-02-20T10:00:00+00:00,synthetic-demo

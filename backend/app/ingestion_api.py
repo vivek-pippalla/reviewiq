@@ -31,7 +31,9 @@ from app.settings import Settings
 router = APIRouter(prefix="/api/v1")
 Outcome = Literal["accepted", "rejected", "duplicate", "conflict"]
 State = Literal["queued", "running", "retry_wait", "succeeded", "partial", "failed", "cancelled"]
-Kind = Literal["reviews_csv", "tickets_csv", "documents", "enrichment", "evaluation"]
+Kind = Literal[
+    "reviews_csv", "tickets_csv", "documents", "enrichment", "evaluation", "review_index"
+]
 
 
 class AcceptedJob(BaseModel):
@@ -56,6 +58,7 @@ class JobView(BaseModel):
     rejected_count: int | None
     duplicate_count: int | None
     conflict_count: int | None
+    result_count: int | None = None
     last_error_code: str | None
     created_at: datetime
     started_at: datetime | None

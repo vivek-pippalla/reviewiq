@@ -3,16 +3,18 @@
 import json
 import math
 from typing import Any, Literal
-from uuid import uuid4
+from uuid import UUID, uuid4
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, HTTPException, Request, Response
 from pydantic import Field
 from sqlalchemy import text
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import Session
 
 from app.analytics import COHORT, AnalyticsFilter, require_analyst
 from app.document_chunks import chunk_document
 from app.embeddings import VERSION, embed, validate_embedding
-from app.routes import DB, Authenticated
+from app.routes import DB, Admin, Authenticated
 
 router = APIRouter(prefix="/api/v1")
 INDEX_VERSION = VERSION + ":page220-mean-l2-1"
@@ -64,6 +66,162 @@ def index_reviews(db: DB, limit: int = 20) -> int:
         )
     db.commit()
     return len(rows)
+
+
+@router.post("/reviews/index", status_code=202)
+def queue_review_index(request: Request, response: Response, db: DB, user: Admin) -> dict[str, Any]:
+    """Queue one idempotent indexing pass; only one active pass can exist."""
+    active = (
+        db.execute(
+            text(
+                "SELECT id,state FROM ingestion_jobs WHERE kind='review_index' AND state IN ('queued','running','retry_wait')"
+            )
+        )
+        .mappings()
+        .first()
+    )
+    if active is not None:
+        raise HTTPException(409, detail="review_index_already_active")
+    available = db.execute(
+        text("""
+        SELECT EXISTS (SELECT 1 FROM reviews r LEFT JOIN review_search_index i ON i.review_id=r.id
+          WHERE i.review_id IS NULL OR i.embedding_model_version<>:version)
+    """),
+        {"version": INDEX_VERSION},
+    ).scalar_one()
+    if not available:
+        raise HTTPException(409, detail="reviews_already_indexed")
+    job_id = uuid4()
+    try:
+        db.execute(
+            text("""INSERT INTO ingestion_jobs
+          (id,kind,source_system,requested_by,request_id,job_variant)
+          VALUES (:id,'review_index','internal',:actor,:request,'batch_20')"""),
+            {"id": job_id, "actor": user.id, "request": request.state.request_id},
+        )
+        db.execute(
+            text("""INSERT INTO audit_events
+          (id,actor_id,event_type,entity_type,entity_id,request_id,metadata_json)
+          VALUES (:id,:actor,'review_index.queued','ingestion_job',:job,:request,CAST(:metadata AS jsonb))"""),
+            {
+                "id": uuid4(),
+                "actor": user.id,
+                "job": job_id,
+                "request": request.state.request_id,
+                "metadata": json.dumps({"batch_limit": 20}),
+            },
+        )
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(409, detail="review_index_already_active") from None
+    config = request.app.state.settings
+    from rq import Queue
+
+    from app.ingestion_dispatch import reconcile
+
+    reconcile(
+        request.app.state.engine,
+        Queue(config.queue_name, connection=request.app.state.login_redis),
+        job_id=job_id,
+        include_nlp=config.nlp_enabled,
+    )
+    response.headers["Location"] = f"/api/v1/jobs/{job_id}"
+    return {"job_id": str(job_id), "state": "queued", "batch_limit": 20}
+
+
+def run_index_job(job_id: str) -> None:
+    """RQ task for the single bounded review-indexing pass."""
+    import json
+
+    from app.db import make_engine
+    from app.settings import Settings
+
+    config = Settings()
+    engine = make_engine(config)
+    identity = UUID(job_id)
+    token = uuid4()
+    try:
+        with Session(engine) as db, db.begin():
+            job = (
+                db.execute(
+                    text("""UPDATE ingestion_jobs SET state='running',attempt=attempt+1,
+              attempt_in_cycle=attempt_in_cycle+1,lease_token=:token,
+              lease_until=clock_timestamp()+180*interval '1 second',
+              started_at=COALESCE(started_at,now()) WHERE id=:id AND kind='review_index'
+              AND state='queued' AND attempt_in_cycle<3 RETURNING requested_by,request_id"""),
+                    {"id": identity, "token": token},
+                )
+                .mappings()
+                .first()
+            )
+            if job is None:
+                return
+            db.execute(
+                text("""INSERT INTO audit_events
+              (id,actor_id,event_type,entity_type,entity_id,request_id,metadata_json)
+              VALUES (:id,:actor,'review_index.started','ingestion_job',:job,:request,'{}'::jsonb)"""),
+                {
+                    "id": uuid4(),
+                    "actor": job["requested_by"],
+                    "job": identity,
+                    "request": job["request_id"],
+                },
+            )
+        with Session(engine) as db:
+            indexed = index_reviews(db, limit=20)
+        with Session(engine) as db, db.begin():
+            done = (
+                db.execute(
+                    text("""UPDATE ingestion_jobs SET state='succeeded',result_count=:count,
+              input_count=:count,accepted_count=:count,duplicate_count=0,rejected_count=0,conflict_count=0,
+              lease_token=NULL,lease_until=NULL,ended_at=now() WHERE id=:id AND kind='review_index'
+              AND state='running' AND lease_token=:token RETURNING requested_by,request_id"""),
+                    {"id": identity, "count": indexed, "token": token},
+                )
+                .mappings()
+                .first()
+            )
+            if done:
+                db.execute(
+                    text("""INSERT INTO audit_events
+                  (id,actor_id,event_type,entity_type,entity_id,request_id,metadata_json)
+                  VALUES (:id,:actor,'review_index.succeeded','ingestion_job',:job,:request,CAST(:meta AS jsonb))"""),
+                    {
+                        "id": uuid4(),
+                        "actor": done["requested_by"],
+                        "job": identity,
+                        "request": done["request_id"],
+                        "meta": json.dumps({"indexed_count": indexed, "batch_limit": 20}),
+                    },
+                )
+    except Exception:
+        with Session(engine) as db, db.begin():
+            job = (
+                db.execute(
+                    text("""UPDATE ingestion_jobs SET state='failed',last_error_code='review_index_failed',
+              lease_token=NULL,lease_until=NULL,ended_at=now() WHERE id=:id AND kind='review_index'
+              AND state='running' AND lease_token=:token RETURNING requested_by,request_id"""),
+                    {"id": identity, "token": token},
+                )
+                .mappings()
+                .first()
+            )
+            if job:
+                db.execute(
+                    text("""INSERT INTO audit_events
+                  (id,actor_id,event_type,entity_type,entity_id,request_id,metadata_json)
+                  VALUES (:id,:actor,'review_index.failed','ingestion_job',:job,:request,
+                  '{"error_code":"review_index_failed"}'::jsonb)"""),
+                    {
+                        "id": uuid4(),
+                        "actor": job["requested_by"],
+                        "job": identity,
+                        "request": job["request_id"],
+                    },
+                )
+    finally:
+        engine.dispose()
 
 
 def retrieve_reviews(

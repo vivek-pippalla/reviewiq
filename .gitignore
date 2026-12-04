@@ -357,3 +357,13 @@ temp/
 /docs/reports/phase7/*
 !/docs/reports/phase7/live_workflow.json
 !/docs/publication_scope.md
+
+# Temporary pytest artifacts
+.pytest_tmp*/
+
+# Python virtual environments
+.venv/
+
+# Local agent configuration
+.agents/
+.claude/

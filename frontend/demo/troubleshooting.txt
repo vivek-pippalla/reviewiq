@@ -1,0 +1,5 @@
+Synthetic demonstration troubleshooting guide. This text is authored only for a local product demo.
+
+For a battery or charging issue, confirm that the product is using its supplied cable and a compatible power adapter. Inspect the charging port for visible debris, then charge the device fully and record how long it operates. If the battery still drains quickly, share those observations with a support agent for review. Do not promise a repair, replacement, or refund.
+
+For a warranty issue involving battery charging, share the order reference and the battery observations with a support agent. The agent reviews the current warranty policy and order dates.

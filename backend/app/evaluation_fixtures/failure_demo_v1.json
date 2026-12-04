@@ -1,0 +1,7 @@
+{
+  "fixture_id": "phase9-controlled-failure-demo-v1",
+  "check_id": "demonstration_expected_outcome",
+  "expected": "pass",
+  "observed": "fail",
+  "diagnostic": "This fixed demonstration fixture intentionally disagrees with its expected outcome."
+}

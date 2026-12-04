@@ -12,7 +12,12 @@ from rq import Queue
 from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError
 
-from app.evaluation import SUITE_NAME, prompt_hashes, suite_descriptor
+from app.evaluation import (
+    SUITE_NAME,
+    failure_demo_descriptor,
+    prompt_hashes,
+    suite_descriptor,
+)
 from app.ingestion_dispatch import reconcile
 from app.models import User
 from app.routes import DB, Admin, Authenticated
@@ -72,7 +77,14 @@ def validate_evaluation_job(db: DB, job_id: UUID) -> None:
         raise ValueError("evaluation_job_kind_required")
 
 
-def _audit_queued(db: DB, run_id: UUID, job_id: UUID, user: User, request_id: str) -> None:
+def _audit_queued(
+    db: DB,
+    run_id: UUID,
+    job_id: UUID,
+    user: User,
+    request_id: str,
+    suite_name: str = SUITE_NAME,
+) -> None:
     db.execute(
         text("""INSERT INTO audit_events
           (id,actor_id,event_type,entity_type,entity_id,request_id,metadata_json)
@@ -82,7 +94,7 @@ def _audit_queued(db: DB, run_id: UUID, job_id: UUID, user: User, request_id: st
             "actor": user.id,
             "run": run_id,
             "request": request_id,
-            "metadata": json.dumps({"job_id": str(job_id), "suite": SUITE_NAME}),
+            "metadata": json.dumps({"job_id": str(job_id), "suite": suite_name}),
         },
     )
 
@@ -130,7 +142,14 @@ def submit_evaluation(
                 "request": request.state.request_id,
             },
         )
-        _audit_queued(db, run_id, job_id, user, request.state.request_id)
+        _audit_queued(
+            db,
+            run_id,
+            job_id,
+            user,
+            request.state.request_id,
+            suite_name=descriptor["suite_name"],
+        )
         db.commit()
     except IntegrityError:
         db.rollback()
@@ -156,6 +175,62 @@ def submit_evaluation(
             sort_keys=True,
         ),
     )
+    return EvaluationAccepted(evaluation_run_id=run_id, job_id=job_id, state="queued")
+
+
+@router.post("/demonstrations/failure", status_code=202, response_model=EvaluationAccepted)
+def submit_failure_demonstration(
+    request: Request, response: Response, db: DB, user: Admin
+) -> EvaluationAccepted:
+    """Queue only the fixed repository fixture that demonstrates a failed check."""
+    descriptor = failure_demo_descriptor()
+    job_id, run_id = uuid4(), uuid4()
+    try:
+        db.execute(
+            text("""INSERT INTO ingestion_jobs
+          (id,kind,source_system,requested_by,request_id,job_variant)
+          VALUES (:id,'evaluation','internal',:actor,:request,'failure_demo_v1')"""),
+            {"id": job_id, "actor": user.id, "request": request.state.request_id},
+        )
+        db.execute(
+            text("""INSERT INTO evaluation_runs
+          (id,job_id,job_kind,suite_name,suite_version,dataset_hash,config_hash,model_hash,
+           prompt_hashes,state,requested_by,request_id)
+          VALUES (:id,:job,'evaluation',:suite,:version,:dataset,:config,:model,
+           CAST(:prompts AS jsonb),'queued',:actor,:request)"""),
+            {
+                "id": run_id,
+                "job": job_id,
+                "suite": descriptor["suite_name"],
+                "version": descriptor["suite_version"],
+                "dataset": descriptor["dataset_hash"],
+                "config": descriptor["config_hash"],
+                "model": descriptor["model_hash"],
+                "prompts": json.dumps(prompt_hashes(), sort_keys=True),
+                "actor": user.id,
+                "request": request.state.request_id,
+            },
+        )
+        _audit_queued(
+            db,
+            run_id,
+            job_id,
+            user,
+            request.state.request_id,
+            suite_name=descriptor["suite_name"],
+        )
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(409, detail="evaluation_demonstration_already_active") from None
+    config = request.app.state.settings
+    reconcile(
+        request.app.state.engine,
+        Queue(config.queue_name, connection=request.app.state.login_redis),
+        job_id=job_id,
+        include_nlp=config.nlp_enabled,
+    )
+    response.headers["Location"] = f"/api/v1/evaluations/runs/{run_id}"
     return EvaluationAccepted(evaluation_run_id=run_id, job_id=job_id, state="queued")
 
 

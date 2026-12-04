@@ -23,7 +23,7 @@ def reconcile(
                     text("""
                     SELECT id, lease_token,kind,requested_by,request_id FROM ingestion_jobs
                     WHERE state='running' AND lease_until<=clock_timestamp()
-                      AND (kind IN ('reviews_csv','tickets_csv','documents','evaluation') OR (:nlp AND kind='enrichment'))
+                      AND (kind IN ('reviews_csv','tickets_csv','documents','evaluation','review_index') OR (:nlp AND kind='enrichment'))
                     ORDER BY lease_until LIMIT 20 FOR UPDATE SKIP LOCKED
                 """),
                     {"nlp": include_nlp},
@@ -79,7 +79,7 @@ def reconcile(
                 text("""
                 WITH eligible AS (
                     SELECT id FROM ingestion_jobs WHERE state IN ('queued','retry_wait')
-                    AND (kind IN ('reviews_csv','tickets_csv','documents','evaluation') OR (:nlp AND kind='enrichment'))
+                    AND (kind IN ('reviews_csv','tickets_csv','documents','evaluation','review_index') OR (:nlp AND kind='enrichment'))
                     AND attempt_in_cycle<3
                     AND dispatch_at<=clock_timestamp() AND (CAST(:id AS uuid) IS NULL OR id=:id)
                     ORDER BY dispatch_at,created_at LIMIT 20 FOR UPDATE SKIP LOCKED
@@ -106,6 +106,8 @@ def reconcile(
                     if kind == "documents"
                     else "app.evaluation_work.run_evaluation"
                     if kind == "evaluation"
+                    else "app.review_retrieval.run_index_job"
+                    if kind == "review_index"
                     else "app.ingestion_work.run_upload",
                     str(identity),
                     job_id=uuid4().hex,
