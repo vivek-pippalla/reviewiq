@@ -31,10 +31,9 @@ class DocumentChunk:
 def _tokenizer(process_id: int) -> Any:
     from transformers import AutoTokenizer
 
-    # Transformers leaves this factory untyped; suppress only its call.
     return AutoTokenizer.from_pretrained(
         MODEL_ID, revision=REVISION, local_files_only=True, trust_remote_code=False
-    )  # type: ignore[no-untyped-call]
+    )
 
 
 def chunk_document(

@@ -30,3 +30,21 @@ Standalone Phase 4A helpers, compatibility wrappers, tests, local validation/con
 The developer approved Phase 6 and Phase 7 on 2026-12-02 and accepted Phase 8 technical implementation and its documented quality limitations on 2026-12-02. For the combined Phase 6–8 publication, include the backend implementation, migrations, frozen synthetic fixtures, focused tests, prompt registry, and only the reviewed documentation/evidence allowlisted in `.gitignore`.
 
 The selected documents are project architecture/API/database references, the Phase 6/7 implementation records, Phase 8 rubric/model card, phase status and test report, the synthetic Phase 6 retrieval/answer examples, and Phase 8 baseline/trace report. They were scanned for credential-like values before staging. Keep raw provider diagnostics, captured HTTP diagnostics, temporary pytest outputs, the opt-in diagnostic launcher/test, local Gemini tooling, local Compose overrides, legacy NLP source/data, credentials, and unrelated workspace instructions out of the commit. This selective allowlist supersedes the earlier blanket `/docs/` exclusion only for the paths explicitly named in `.gitignore`.
+
+## Phase 10 candidate review, 2026-12-06
+
+Include the root lifecycle/recovery scripts, current AGENTS.md, the reviewed operator, architecture and release documentation, the dataset card and the trimmed synthetic browser recording as candidates for developer review. Preserve the historical publication record. The local Phase 6 raw-generation diagnostic and its companion test, hosted Gemini generator and developer PostgreSQL-port override are explicitly ignored. Do not stage local credentials, archives, original training data, notebook output or model weights. Four historical NLP modules already tracked in Git also match old ignore rules. Their redistribution rights need separate review. No publication has been authorized. [Candidate inventory and gate](reports/RELEASE_REVIEW.md)
+
+## Source ownership and publication preparation — 2026-12-07
+
+The developer confirms all ReviewIQ source code, including `absa.py`,
+`absa_component.py`, `nlp_runtime.py` and `summary_component.py`, was originally
+developed by the developer or Codex under the implementation plan, with no
+knowingly copied third-party source modules. Original project code is licensed
+under MIT (LICENSE); THIRD_PARTY_NOTICES.md records external attribution.
+This confirmation supersedes earlier source-ownership publication holds.
+External weights, uncleared training data, caches and private artifacts remain
+excluded. Conditional local-only synthetic-data security acceptance is unchanged;
+no production-readiness claim is made. Independent operator reproduction and
+hosted CI remain unverified, not newly performed. Publication preparation and
+staging are authorized; committing and pushing still require developer approval.

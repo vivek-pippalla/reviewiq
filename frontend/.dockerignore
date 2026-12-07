@@ -1,0 +1,9 @@
+**
+!requirements.txt
+!*.py
+!api_client/
+!api_client/*.py
+!pages/
+!pages/*.py
+!components/
+!components/*.py

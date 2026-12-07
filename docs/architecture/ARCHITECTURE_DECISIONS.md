@@ -97,3 +97,7 @@ Qwen selects one representative excerpt per prepared group under a request-speci
 Use Python and PostgreSQL for classification, order lookup, source applicability, revision state and human decisions. Preserve P5 evidence retrieval. Qwen2.5:3b drafts within bounded choices of approved source passages and polite framing. Source membership is verified separately from exact passage support. An operator reviews relevance and eligibility before approval.
 
 Human edits create immutable children and preserve complete sourced passages. This conservative editing contract avoids treating unverified replacement claims as grounded. The product review gate should assess whether these editing limits satisfy operator needs. No Phase 6 runtime dependency is introduced.
+
+## Phase 10 release configuration and recovery
+
+The supplied project freeze selects Qwen-only generation for long review summaries in the release worker. Compose fixes the historical optional NLP-016 fallback toggle to false. The implementation and historical weights remain available for separately authorized evaluation. A drained logical PostgreSQL dump and its checksum-matched immutable uploads are the unit of recovery. Restoring to a fresh Compose project allows verification before switching users. [Operator guide](../development/LOCAL_STARTUP.md)

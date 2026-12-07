@@ -85,6 +85,11 @@ def live_config(monkeypatch: pytest.MonkeyPatch) -> Iterator[Settings]:
     ) as admin:
         admin.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(name)))
         try:
+            # Match the release container's init-vector.sql in each isolated database.
+            with psycopg.connect(
+                host="127.0.0.1", port=pg_port, user="reviewiq", password=password, dbname=name
+            ) as fixture_db:
+                fixture_db.execute("CREATE EXTENSION IF NOT EXISTS vector")
             for key, val in {
                 "POSTGRES_HOST": "127.0.0.1",
                 "POSTGRES_PORT": pg_port,
@@ -93,6 +98,7 @@ def live_config(monkeypatch: pytest.MonkeyPatch) -> Iterator[Settings]:
                 "POSTGRES_DB": name,
                 "REDIS_HOST": "127.0.0.1",
                 "REDIS_PORT": redis_port,
+                "QUEUE_NAME": name,
                 "JWT_SECRET": token_hex(32),
             }.items():
                 monkeypatch.setenv(f"REVIEWIQ_{key}", val)

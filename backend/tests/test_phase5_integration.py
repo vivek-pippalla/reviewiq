@@ -163,7 +163,7 @@ def test_document_flow_scope_provenance_and_retry(context, monkeypatch):
             db.execute(
                 text("SELECT status FROM model_runs WHERE run_granularity='llm_call'")
             ).scalars()
-        ) == {"succeeded", "failed"}
+        ) == {"succeeded", "timeout"}
     second = upload(b"New battery manual: charge for three hours.")
     run_document(second["job_id"])
     assert client.post("/api/v1/retrieval/search", headers=reader, json=query).json()["hits"] == []

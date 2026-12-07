@@ -1,5 +1,7 @@
-FROM python:3.11.15-slim-bookworm AS backend-runtime
+FROM python:3.11.18-slim-bookworm@sha256:ef56ae98435cc40d8a27020b0b32a9941515acd5840f0fba34858bb34dd362d1 AS backend-runtime
 COPY --from=ghcr.io/astral-sh/uv:0.10.6 /uv /usr/local/bin/uv
+RUN apt-get update && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/*
 WORKDIR /srv/reviewiq/backend
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 UV_PYTHON_DOWNLOADS=never
 COPY backend/pyproject.toml backend/uv.lock ./
@@ -25,7 +27,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     uv export --locked --no-dev --no-hashes --format requirements-txt > /tmp/backend-constraints.txt \
     && uv pip install --index-strategy unsafe-best-match --python .venv/bin/python \
       --extra-index-url https://download.pytorch.org/whl/cpu -c /tmp/backend-constraints.txt \
-      torch==2.9.1+cpu transformers==4.57.3 \
+      torch==2.13.0+cpu transformers==5.10.1 \
     && uv pip check --python .venv/bin/python
 
 FROM api-embeddings AS api

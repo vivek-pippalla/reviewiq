@@ -1,5 +1,36 @@
 # Phase 1 verification
 
+## P10C final remediation verification — 2026-12-07
+
+Fresh evidence from isolated `reviewiq-p3check-sec7`; accepted P10A/B/D, browser, recovery and Qwen provider evidence below was reused. Existing application/model behavior was preserved. Recommendation remains **HOLD for developer residual-risk review**, not for Docker access.
+
+| Final image | Baseline high / critical | Final high / critical |
+| --- | ---: | ---: |
+| API | 96 / 5 | 78 / 2 |
+| Worker | 96 / 5 | 78 / 2 |
+| Frontend | 96 / 5 | 78 / 2 |
+| PostgreSQL | 164 / 19 | 91 / 3 |
+| Redis | 25 / 2 | 0 / 0 |
+| Total package/advisory matches | 477 / 36 | 325 / 9 |
+
+Trivy 0.69.3 scanned the actual final images using its freshly downloaded database, OS packages, HIGH/CRITICAL, no suppressions. Raw JSON and logs are retained in `tmp/p10c-os-*-final.json`. Final image IDs and per-advisory dispositions are in [RELEASE_ADVISORIES.json](RELEASE_ADVISORIES.json). Remaining critical matches are SQLite (four images), source-only MiniZip/zlib (four; Debian binary not affected), and libxml2 (PostgreSQL). The release review explains applicability and the unpatched vendor limitations.
+
+Final pip-audit 2.10.1 installed-package scans: API **6 → 0**, worker **6 → 0**, frontend **8 → 0** distinct package/advisory pairs. The separate upstream Torch check is **5 → 0** advisory IDs (some share a CVE). Exact CPU wheels are skipped by PyPI auditing; upstream `torch==2.13.0` was checked separately. No known findings is not proof of absence. All three application images passed dependency consistency checks (API 58 distributions; worker 102; frontend `pip check`).
+
+Actual verification:
+
+- Backend suite: initial non-Phase3 run **131 passed, 1 setup error**, 444.86 s; the document-approval fixture returned 409 once. The unchanged failed case passed its focused rerun (**1 passed**, 15.70 s). Phase3 CSV test passed; its live test initially stopped on an omitted harness JWT variable, then passed with the required variable (**1 passed**, 92.92 s). Thus all **134 distinct backend tests passed**, with no skipped tests or weakened assertions; this was not a single clean first run. Two upstream Starlette/httpx deprecation warnings remain. Logs: `tmp/p10c-backend-tests.log`, `p10c-focused-retest.log`, `p10c-phase3-tests.log`, `p10c-phase3-final.log`.
+- Frontend regression suite: **18 passed**, 29.57 s. No browser walkthrough repeated; UI source and Streamlit version unchanged.
+- Final Ruff lint and formatting passed (**72 backend files**); strict mypy passed (**38 source files**, `app verify_compose.py`). Two obsolete tokenizer type-ignore comments were removed to satisfy strict checking under Transformers 5.10.1.
+- All five final Compose services were **healthy**. Worker smoke passed. PostgreSQL **16.16**, pgvector **0.8.7**, migration **0009_review_index_jobs** verified directly. API/UI remained loopback-bound; database/broker loopback test ports were supplied only by the existing test override.
+- Final API and worker: real MiniLM CPU inference produced two finite normalized **384-dimensional** vectors; chunking preserved the exact source text. Socket connections were forbidden during the checks, and model cache mounts were read-only.
+- Final worker: real DeBERTa ABSA succeeded on the synthetic sound/battery review, with positive sound and negative battery evidence spans. BiLSTM succeeded with negative score **0.2342529296875**, length **320**, and the original model/tokenizer hashes. Installed runtime was **Torch 2.13.0+cpu / Transformers 5.10.1**; CUDA build support was absent. Evidence: `tmp/p10c-api-inference-final.log`, `tmp/p10c-worker-inference-final.log`. No weights were downloaded or changed.
+
+Operational notes: elevated execution provided Docker access; no host troubleshooting was needed. Image export was slow. The initial worker scan timed out waiting for exported layers and was replaced by a completed final-image scan. Temporary harness import/configuration errors were corrected without changing application contracts. Raw PowerShell logs sometimes wrap normal stderr as `NativeCommandError`; conclusions above use completed tool output and explicit assertions/health/version evidence, not that wrapper alone.
+
+Candidate files changed in this remediation (pre-existing unrelated work preserved): `backend/Dockerfile`, `backend/Dockerfile.postgres`, `backend/Dockerfile.redis`, `backend/requirements-nlp.txt`, `backend/pyproject.toml`, `backend/uv.lock`, `backend/app/embeddings.py`, `backend/app/document_chunks.py`, `frontend/Dockerfile`, `compose.yaml`, `docs/reports/RELEASE_ADVISORIES.json`, `docs/reports/RELEASE_REVIEW.md`, `docs/reports/TEST_REPORT.md`, `docs/reports/PHASE_STATUS.md`. Ignored `tmp/p10c*` holds temporary verification scripts, private test configuration and raw evidence; these are not release additions.
+
+
 Executed 2026-11-28 on Windows with Docker Desktop Linux engine 29.5.2 and Compose 5.1.3. Finalized NLP source and the preserved Conda 3.10 environment were left in place.
 
 | Local backend interpreter | Locked install | Pytest |
@@ -468,3 +499,22 @@ The separate controlled demonstration completed successfully with one case, zero
 Known limitations include exact persisted aspect keys for filtered review questions, bounded indexing of up to 20 reviews per pass, and client-session sign-out with JWT expiry enforced by FastAPI. The 48-case suite supplies deterministic regression evidence. Independent human-adjudicated model quality remains subject to the previously recorded Phase 8 limitations.
 
 Final result: ACCEPT. The full configured command `uv run --locked mypy app verify_compose.py` passed all 38 source files. Locked backend Ruff lint and format passed (72 files formatted correctly). Frontend Ruff lint and format passed (21 files formatted correctly).
+
+## Phase 10A local deployment verification (2026-12-05)
+
+Based on Phase 9 commit 65bbab1. The test project reviewiq-p10a-check used dedicated volumes and loopback ports 18010/18510. Commands ran from the repository root with process-scoped RemoteSigned policy.
+
+- setup.ps1 -Project reviewiq-p10a-check generated a private environment file and built the three application images. The API container reached the host Ollama tag inventory and found qwen3.5:2b and qwen2.5:3b. No inference was requested. Overriding the spaCy path to an absent directory made setup exit with its missing path and provisioning instructions.
+- start.ps1 -Project reviewiq-p10a-check reached five healthy services. From the frontend container an HTTP request to the internal API readiness endpoint returned ok. alembic current returned 0009_review_index_jobs (head). The seed command created three synthetic accounts. An initial noninteractive Windows-piped seed/login probe returned HTTP 401 on login.
+- A second start kept all five container IDs. After compose up -d --no-build --force-recreate --wait, the API signing secret matched its previous fingerprint. stop.ps1 followed by start.ps1 retained all three database users. Final stop.ps1 left zero running project services. Volumes were retained.
+- Clean checkout verification used a local clone plus the proposed deployment files and separately provisioned model assets. Git checkout line endings differed from the frozen dataset inputs. The new path-specific .gitattributes produced byte-for-byte matches for all seven evaluation input/configuration and evidence files in a freshly materialized tree.
+
+Untracked review: AGENTS.md contains local contributor instructions. backend/scripts/phase6_generation_diagnostic.py records raw provider responses from synthetic diagnostic fixtures; its companion backend/tests/test_phase6_diagnostic.py tests byte capture. Neither belongs in a runtime image. compose.local.yaml exposes a developer-only loopback database port and is outside the lifecycle Compose invocation. scripts/generate_gemini.py is a hosted-provider dataset generation tool with credential, external-data-transfer and cost implications. All five files were preserved outside the deployment changes.
+
+Changed files: .env.phase1.example, .gitattributes, .gitignore, README.md, compose.yaml, frontend/.dockerignore, frontend/Dockerfile, scripts/compose-runtime.ps1, setup.ps1, start.ps1, stop.ps1, docs/development/LOCAL_STARTUP.md, docs/reports/TEST_REPORT.md and docs/reports/PHASE_STATUS.md.
+
+Final clean-checkout retry: Docker Desktop was initially stopped. After docker desktop start, setup.ps1 -Demo -Project reviewiq-p10a-release built the application images, checked the two Ollama tags, migrated the independent database, reached five healthy services and reported http://127.0.0.1:18511. The interactive seed created three accounts. From the frontend container, POST /api/v1/auth/login with the freshly seeded admin credentials succeeded and GET /api/v1/auth/me returned admin using the issued bearer token. Both the API and worker suite_descriptor() dataset, configuration and model manifest hashes matched PHASE8_BASELINE.json. stop.ps1 -Project reviewiq-p10a-release stopped all services. The clone test used Git materialization of tracked files plus the proposed deployment changes, pre-staged assets and Docker build cache.
+
+## P10B–D release verification · 2026-12-06
+
+Two isolated restores preserved the database, checksummed uploads and vector search. The final supported, locked backend run passed **134/134** with two upstream warnings. Frontend passed **18/18** with one cache warning. Ruff passed lint and formatting across 93 files. Authenticated Chrome opened the new local Ollama review citation and rejected support revision. Trivy, pip-audit and detect-secrets were run. High/critical OS findings and residual model-runtime advisories keep the release on HOLD. The consolidated report records the earlier failed runs, fixes, exact checks, model traces, withheld gates and inventory. [Full release evidence](RELEASE_REVIEW.md)

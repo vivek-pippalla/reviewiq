@@ -8,7 +8,7 @@ branch_labels = None
 depends_on = None
 
 
-def upgrade():
+def upgrade() -> None:
     op.execute("""CREATE TABLE mock_orders (
         id uuid PRIMARY KEY, reference varchar(128) NOT NULL, product_id uuid NOT NULL REFERENCES products,
         purchase_at date NOT NULL, status text NOT NULL, warranty_start date, warranty_end date,
@@ -80,7 +80,7 @@ def upgrade():
         )
 
 
-def downgrade():
+def downgrade() -> None:
     op.drop_table("approvals")
     op.drop_table("support_actions")
     op.execute("DROP FUNCTION protect_support_action()")

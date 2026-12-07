@@ -83,8 +83,8 @@ def context(live_config, monkeypatch):  # noqa: F811
         db.add(Product(id=product, external_product_id="p4c", name="P4C"))
         db.flush()
         db.execute(
-            text("""INSERT INTO ingestion_jobs(id,kind,source_system,requested_by,request_id)
-            VALUES (:id,'documents','fixture',:actor,'fixture')"""),
+            text("""INSERT INTO ingestion_jobs(id,kind,source_system,requested_by,request_id,state)
+            VALUES (:id,'documents','fixture',:actor,'fixture','succeeded')"""),
             dict(id=source_job, actor=actor),
         )
 

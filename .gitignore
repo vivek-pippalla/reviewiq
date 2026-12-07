@@ -335,6 +335,7 @@ temp/
 !/docs/development/BUILD_PLAN.md
 !/docs/development/CODEX_PHASE_PROMPTS.md
 !/docs/development/IMPLEMENTATION_PLAN.md
+!/docs/development/LOCAL_STARTUP.md
 !/docs/development/PHASE6_RETRIEVAL_BENCHMARK.md
 !/docs/development/PHASE7_SUPPORT.md
 !/docs/reports/
@@ -367,3 +368,16 @@ temp/
 # Local agent configuration
 .agents/
 .claude/
+
+# Local-only operator diagnostics and experimental hosted generator
+/backend/scripts/phase6_generation_diagnostic.py
+/backend/tests/test_phase6_diagnostic.py
+/compose.local.yaml
+/scripts/generate_gemini.py
+!/docs/ai/DATA_CARD.md
+!/docs/reports/RELEASE_REVIEW.md
+
+# Local recovery material
+/backups/
+*.dump
+!/docs/reports/RELEASE_ADVISORIES.json

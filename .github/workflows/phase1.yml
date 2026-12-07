@@ -40,6 +40,18 @@ jobs:
       - run: uv run --locked mypy app verify_compose.py
       - run: uv run --locked python -m pytest -q
 
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -r frontend/requirements-dev.txt ruff==0.12.1
+      - run: ruff check frontend
+      - run: ruff format --check frontend
+      - run: python -m pytest -q frontend/tests
+
   compose:
     runs-on: ubuntu-latest
     env:

@@ -17,6 +17,8 @@ try:
     with engine.connect() as connection:
         context.configure(connection=connection)
         with context.begin_transaction():
+            # Bound DDL separately from the short request/health timeout.
+            connection.exec_driver_sql("SET LOCAL statement_timeout = '5min'")
             context.run_migrations()
 finally:
     engine.dispose()

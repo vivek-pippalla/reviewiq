@@ -45,3 +45,17 @@ GET /api/v1/analytics/{overview,aspects,trends,compare}: required pipeline_versi
 POST /api/v1/reviews/search: same filters plus query, method=vector|lexical|union and top_k=1..10. Persists ordered hit references, excerpts, pipeline/result version and retrieval ranks in retrieval_runs. Returns retrieval_run_id and hits. Empty results are persisted. Query embedding failure returns 503; excessive tokenizer input returns 422.
 
 POST /api/v1/intelligence/ask: same analytical filters plus question. Supported exact phrases (case-insensitive, optional final question mark): How many reviews; What percent are negative; Review counts; Sentiment percentages; Review trends; Aspect metrics; Compare products. Append "and explain why" for mixed SQL/review evidence. Qualitative grammar: "Why/What do/are customers ...". Supply products/aspects/time via typed filters, not inferred names. Other questions return unsupported without SQL/provider invocation. Returns sql_metrics and numeric_text independently from qualitative_text, citations, retrieval_run_id and model_run_id. Status may be answered, unsupported, insufficient_evidence, retrieval_unavailable or generation_unavailable. Consumers render numeric values only from sql_metrics/numeric_text; model prose never supplies metric fields.
+
+## Release API map
+
+Use the running FastAPI OpenAPI schema at `/openapi.json` or the interactive `/docs` for exact request bodies, enums and response fields. The Streamlit client uses these same HTTP contracts. Service readiness and liveness are available at `/health/ready` and `/health/live`.
+
+| Activity | Routes under `/api/v1` |
+| --- | --- |
+| Review ingestion and enrichment | `POST /ingestions/reviews`, `GET /jobs/{job_id}`, `GET /reviews`, `POST /reviews/{review_id}/enrich` |
+| Review evidence | `POST /reviews/index`, `POST /reviews/search`, `POST /intelligence/ask` |
+| Approved knowledge | `POST /documents`, `POST /documents/{identity}/approve`, `POST /retrieval/search`, `POST /knowledge/ask` |
+| Support operations | `POST /tickets`, `POST /tickets/{id}/classify`, `POST /tickets/{id}/drafts`, `PATCH /tickets/{id}/drafts/{action_id}`, `POST /tickets/{id}/drafts/{action_id}/decision`, `GET /tickets/{id}` |
+| Evidence and operations | Evaluation submissions and runs, model-run monitoring and administrator audit timeline are listed in OpenAPI. |
+
+A ticket requires an external ID or an idempotency key. Draft generation requires the current ticket version. A decision requires the expected draft revision. Unsupported questions, inaccessible resources, provider failure and stale decisions have explicit statuses. [Support contract](../development/PHASE7_SUPPORT.md)

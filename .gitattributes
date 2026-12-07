@@ -1,0 +1,6 @@
+# Preserve the exact checkout bytes used by the accepted frozen-suite descriptor.
+backend/app/evaluation_fixtures/*.json text eol=lf
+backend/app/evaluation_fixtures/*.jsonl text eol=lf
+backend/scripts/phase6_benchmark_fixture.json text eol=lf
+docs/reports/PHASE6_RETRIEVAL_BENCHMARK.json text eol=crlf
+scripts/recovery.sh text eol=lf

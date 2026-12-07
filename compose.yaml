@@ -22,6 +22,21 @@ x-runtime: &runtime
   networks: [private]
 
 services:
+  frontend:
+    build: ./frontend
+    environment:
+      REVIEWIQ_API_URL: http://api:8000
+    ports:
+      - "127.0.0.1:${REVIEWIQ_FRONTEND_PORT:-8501}:8501"
+    networks: [private]
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://localhost:8501/_stcore/health', timeout=3).close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
   api:
     <<: *runtime
     environment:
@@ -34,7 +49,7 @@ services:
       - upload_data:/var/lib/reviewiq/uploads
       - ${REVIEWIQ_HF_CACHE:-${USERPROFILE}/.cache/huggingface}:/models/huggingface:ro
     ports:
-      - "127.0.0.1:8000:8000"
+      - "127.0.0.1:${REVIEWIQ_API_PORT:-8000}:8000"
     healthcheck:
       test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health/ready', timeout=12).close()"]
       interval: 10s
@@ -50,7 +65,7 @@ services:
     environment:
       <<: *runtime-env
       REVIEWIQ_NLP_ENABLED: ${REVIEWIQ_NLP_ENABLED:-true}
-      REVIEWIQ_SUMMARY_FLAN_ENABLED: ${REVIEWIQ_SUMMARY_FLAN_ENABLED:-true}
+      REVIEWIQ_SUMMARY_FLAN_ENABLED: "false"
       PYTHONPATH: /srv/reviewiq/backend:/srv/nlp
       REVIEWIQ_BILSTM_MODEL_PATH: /models/best_model.keras
       REVIEWIQ_BILSTM_TOKENIZER_PATH: /models/tokenizer.pkl
@@ -81,7 +96,9 @@ services:
       start_period: 10s
       retries: 3
   postgres:
-    image: pgvector/pgvector:0.8.0-pg16
+    build:
+      context: .
+      dockerfile: backend/Dockerfile.postgres
     environment:
       POSTGRES_DB: reviewiq
       POSTGRES_USER: reviewiq
@@ -96,7 +113,9 @@ services:
       retries: 10
     networks: [private]
   redis:
-    image: redis:7.4.2-alpine
+    build:
+      context: .
+      dockerfile: backend/Dockerfile.redis
     command: ["redis-server", "--appendonly", "yes"]
     volumes:
       - redis_data:/data

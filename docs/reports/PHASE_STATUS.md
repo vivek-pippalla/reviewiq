@@ -1,8 +1,27 @@
 # ReviewIQ Phase Status
 
+## Final Phase 10 decision — 2026-12-07
+
+**P10C: CONDITIONALLY ACCEPTED by the developer** for a local-only, synthetic-data portfolio demonstration. The developer explicitly accepts the documented residual SQLite and libxml2 risks, incomplete high-severity reachability assessment and CPU Torch wheel-audit limitation. All advisories remain recorded in [RELEASE_ADVISORIES.json](RELEASE_ADVISORIES.json); this is not production security clearance.
+
+**P10E: conditional local demonstration acceptance.** Previously verified setup, recovery, model inference, frontend journeys, documentation and security evidence was reused. Full independent reproducibility remains **PENDING** until another operator follows the README on a separately provisioned Windows environment. Hosted CI on this uncommitted candidate, independent model-quality assessment and redistribution rights remain unverified. No production-readiness or publication claim is approved. Git review found no staged files and no whitespace errors; no commit or push occurred. See the [final release review](RELEASE_REVIEW.md#developer-decision--7-december-2026).
+
+## Historical P10C pre-sign-off review — 2026-12-07
+
+P10A, P10B and P10D are **developer-accepted**. Authorized P10C remediation is implemented and verified; recommendation remains **HOLD pending developer acceptance of explicit residual OS risks**. P10E remains **HOLD**, with no formal release closure performed.
+
+Compatible base/runtime updates were built and scanned. OS matches fell from **477 high / 36 critical to 325 high / 9 critical**; audited application Python findings are zero, with the CPU-wheel audit limitation explicit. All five services were healthy. Real offline CPU MiniLM, DeBERTa and BiLSTM inference passed with unchanged artifacts. All 134 backend tests passed across the main run and focused reruns; frontend 18/18, lint, formatting and strict typing passed. Initial harness/setup errors are retained in [fresh test evidence](TEST_REPORT.md#p10c-final-remediation-verification--2026-12-07).
+
+Remaining developer checklist:
+
+- [ ] Review and explicitly accept the documented residual OS risk, or keep P10C on HOLD pending vendor fixes; no blanket local-application waiver is proposed.
+- [ ] Only after that decision, separately authorize P10E/final release sign-off. No commit, push or deployment has occurred.
+
+See [release assessment](RELEASE_REVIEW.md#p10c-remediation-update--7-december-2026) and [per-advisory inventory](RELEASE_ADVISORIES.json). Historical entries below remain evidence of earlier decisions, not the current gate status.
+
 **Status source:** This file is authoritative for explicit phase approvals and blockers. Decision records in `BUILD_PLAN.md` or `ARCHITECTURE_DECISIONS.md` do not, by themselves, authorize implementation. Only phases/subphases explicitly marked approved here may be implemented, and only within their listed scope. Unresolved evidence does not block independent work unless it is a stated prerequisite.
 
-**Last updated:** 2026-12-04
+**Last updated:** 2026-12-07
 
 | Phase | Status | Approval / blockers |
 |---|---|---|
@@ -210,3 +229,25 @@ The original prompt's approval gate therefore remains open.
 **ACCEPT.** The final developer browser confirmation, four additional screenshot captures and the locked Python 3.10 strict mypy result close the earlier HOLD. The delivered UI covers the 11-step demo, including successful indexing, a newly enriched review citation, the global audit timeline and the separate controlled failure. The frozen regression result remains 48 passed and zero failed. No Phase 9 blockers remain. The decision applies only to Phase 9.
 
 The [final test report](TEST_REPORT.md#final-phase-9-acceptance-evidence-2026-12-04) records the gates, skips, changed files and inherited limitations. The [screenshot index](../../frontend/demo/screenshots/README.md) lists the 18 retained captures.
+
+## Phase 10A local deployment review (2026-12-05)
+
+Recommendation: **ACCEPT**, pending developer sign-off. The isolated five-service startup, clean-checkout interactive demo login, frozen fixture descriptors, repeat startup, recreation, persistent data and shutdown checks passed. Required assets remain separately provisioned. See the [deployment evidence](TEST_REPORT.md#phase-10a-local-deployment-verification-2026-12-05) and [startup guide](../development/LOCAL_STARTUP.md). Subsequent Phase 10 stages require separate authorization.
+
+## P10B–D combined release review · 2026-12-06
+
+The developer confirmed acceptance of phases 0–9 and P10A, and authorized P10B–D in one execution. Recommendations are **P10B ACCEPT, P10C HOLD and P10D ACCEPT**. Recovery matched all 22 public tables, both file hashes and valid vector indexes. The final service-backed backend suite passed 134 tests and the frontend passed 18. Local Ollama generated a cited answer and a support draft with persisted traces. The remaining high/critical container and model-runtime advisory findings withhold release clearance. P10E has not begun. [Consolidated criteria, evidence, inventory and developer checklist](RELEASE_REVIEW.md)
+
+## Source ownership and publication preparation — 2026-12-07
+
+The developer confirms all ReviewIQ source code, including `absa.py`,
+`absa_component.py`, `nlp_runtime.py` and `summary_component.py`, was originally
+developed by the developer or Codex under the implementation plan, with no
+knowingly copied third-party source modules. Original project code is licensed
+under MIT (LICENSE); THIRD_PARTY_NOTICES.md records external attribution.
+This confirmation supersedes earlier source-ownership publication holds.
+External weights, uncleared training data, caches and private artifacts remain
+excluded. Conditional local-only synthetic-data security acceptance is unchanged;
+no production-readiness claim is made. Independent operator reproduction and
+hosted CI remain unverified, not newly performed. Publication preparation and
+staging are authorized; committing and pushing still require developer approval.
