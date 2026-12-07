@@ -2,7 +2,7 @@
 
 ## P10C final remediation verification — 2026-12-07
 
-Fresh evidence from isolated `reviewiq-p3check-sec7`; accepted P10A/B/D, browser, recovery and Qwen provider evidence below was reused. Existing application/model behavior was preserved. Recommendation remains **HOLD for developer residual-risk review**, not for Docker access.
+Fresh evidence from isolated `reviewiq-p3check-sec7`; accepted P10A/B/D, browser, recovery and Qwen provider evidence below was reused. Existing application/model behavior was preserved. Historical recommendation: **HOLD for developer residual-risk review**, not for Docker access. Subsequent [developer acceptance](PHASE_STATUS.md) supersedes that recommendation only for local synthetic demonstration; test evidence is unchanged.
 
 | Final image | Baseline high / critical | Final high / critical |
 | --- | ---: | ---: |

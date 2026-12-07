@@ -34,10 +34,10 @@ These are developer-approved MVP direction decisions recorded during planning sy
 | NLP-012 | DECISION APPROVED | Confidence-based model/LLM routing is deferred from MVP. | Reconsider only after measured evaluation and separate approval. |
 | NLP-013 | DECISION APPROVED | Do not interpret BiLSTM output as learned neutral. Its sigmoid is a model score, not calibrated confidence. MVP overall labels are positive/negative/mixed; mixed is pipeline-derived from ABSA evidence. | The legacy three-way threshold band is heuristic behavior. P4B determines the evidence-balance rule. Preserve the native binary label, raw uncalibrated score, contributing evidence and resolved label separately. |
 
-## Governance state
+## Historical governance state (before subsequently accepted P4C; current approvals are in PHASE_STATUS.md)
 
 - Decisions above: **DECISION APPROVED**.
-- See the [Phase 0 evidence audit](../ai/legacy_nlp_audit.md) for pending reuse conditions and owners.
+- See the local-only Phase 0 audit (excluded from publication; public limitations: [data card](../ai/DATA_CARD.md)) for pending reuse conditions and owners.
 - See PHASE_STATUS.md for evidence gaps, implementation progress and approvals. BUILD_PLAN §§13–18 define the artifact, retrieval and API contracts.
 - BiLSTM sequence length: verified and developer-accepted in P4B as `320` tokens with `post` padding/truncation (`best_model.keras` `InputLayer`/`Embedding`/`BatchNormalization` shape `[None, 320]`; `150` in legacy `app.py` was a truncation mismatch).
 - Mixed overall resolver: `evidence-balance-v1` (`minority_evidence_share >= 0.35`) is developer-accepted as a configurable MVP heuristic; classification quality must be evaluated in P8.

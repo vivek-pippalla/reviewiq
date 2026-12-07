@@ -4,7 +4,7 @@ Study baseline: release commit [33b28f8](https://github.com/vivek-pippalla/revie
 
 ## 1. Explain the project in 60 seconds
 
-ReviewIQ is a local-first customer voice and support operations copilot. It imports customer reviews, extracts sentiment and aspects, and enables analysts to ask bounded questions about products. Numeric questions use SQL; qualitative questions retrieve review evidence and use a local language model to produce a cited explanation. Support agents retrieve approved policy passages, generate a draft and explicitly approve or reject a revision. FastAPI owns business logic, Streamlit is a thin client, PostgreSQL stores durable state, Redis/RQ handles background jobs, and Ollama runs on the host. The system was tested on a CPU-only workstation. It is a portfolio demonstration, not an autonomous support agent or production service.
+ReviewIQ is a local-first Customer Review Intelligence and support operations copilot. It imports customer reviews, extracts sentiment and aspects, and enables analysts to ask bounded questions about products. Numeric questions use SQL; qualitative questions retrieve review evidence and use a local language model to produce a cited explanation. Support agents retrieve approved policy passages, generate a draft and explicitly approve or reject a revision. FastAPI owns business logic, Streamlit is a thin client, PostgreSQL stores durable state, Redis/RQ handles background jobs, and Ollama runs on the host. The system was tested on a CPU-only workstation. It is a portfolio demonstration, not an autonomous support agent or production service.
 
 ## 2. System mental model
 
@@ -74,7 +74,7 @@ Support decisions target a specific revision; edits preserve exact evidence pass
 
 - 134 backend tests passed across main run and focused reruns; 18 frontend tests passed; static checks passed.
 - 48/48 frozen synthetic regression checks; separate deliberate failure demo is not part of that baseline.
-- Five services healthy, offline MiniLM/DeBERTa/BiLSTM inference verified; final hosted CI run 13 passed.
+- Five services healthy, offline MiniLM/DeBERTa/BiLSTM inference verified; historical release CI run 13 passed; documentation commit 56fabbdb87f58ac57756b78322de92d3c57182c0 subsequently passed [run 15](https://github.com/vivek-pippalla/reviewiq/actions/runs/47776763131).
 - Two isolated restores verified database and private files. Stop writers, capture database and file inventory/checksums, restore to distinct volumes, refuse existing destination.
 - Security scan raw matches reduced from 477 high/36 critical to 325 high/9 critical. Residual risks explicitly accepted only for local synthetic use. Python audit scope excludes exact CPU wheel binary assurance.
 - Independent human model quality, second-operator reproduction and external artifact redistribution remain unverified.
