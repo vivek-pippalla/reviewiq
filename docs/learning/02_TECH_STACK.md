@@ -1,0 +1,13 @@
+# Technology stack and trade-offs
+
+| Layer | What happens internally and why it fits | Alternative and limit |
+| --- | --- | --- |
+| [Streamlit](../../frontend/app.py) | Python renders interactive views. Reruns rebuild the screen and session state carries browser-specific authentication state. The [HTTP client](../../frontend/api_client/client.py) sends typed API requests. | React offers more control at the cost of a separate frontend toolchain. UI roles are convenience; authorization lives in the API. |
+| [FastAPI and Pydantic](../../backend/app/main.py) | Routing selects a handler, injects dependencies and binds typed inputs. Schemas give validation at service boundaries. | A Flask app could build the same contracts manually. Boundary validation alone cannot enforce database invariants. |
+| [SQLAlchemy and Alembic](../../backend/app/db.py) | Sessions scope database work and transactions. Ordered [migrations](../../backend/migrations/versions/) evolve the schema. | Raw connections give more control but require more lifetime and transaction plumbing. ReviewIQ also uses bound SQL where the query shape matters. |
+| [PostgreSQL and pgvector](../../docs/architecture/DATABASE.md) | Joins and constraints maintain durable relationships. Vector operators and PostgreSQL text search rank candidates near their scope metadata. | A dedicated vector service can scale separately but introduces synchronization and a second access boundary. |
+| [Redis and RQ](../../backend/app/worker.py) | Redis carries queued work; RQ workers execute registered tasks; PostgreSQL reconciles business state. | In-process jobs are simpler but disappear on restart. A larger broker or orchestration engine adds operational work. |
+| [Ollama](../../summary_component.py) and [CPU packages](../../backend/requirements-nlp.txt) | HTTP generation runs on the host; TensorFlow and CPU Torch run local assets for separate inference roles. Quantization reduces weight storage and may change quality. | Hosted providers reduce local compute needs but introduce cost, disclosure and network concerns. CPU latency varies. |
+| [Docker Compose](../../compose.yaml) | Images define execution environments, networks connect services, and named volumes outlive containers. | Manual setup is easier to vary and harder to reproduce. Orchestration for multiple hosts adds complexity outside this release. |
+
+**Interview question:** Why use both an API and a Python UI? A single UI process could prototype the flow, but the API gives permission checks, HTTP contracts and direct backend tests a stable home. See [navigation](../../frontend/navigation.py) and [security](../../backend/app/security.py).

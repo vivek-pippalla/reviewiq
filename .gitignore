@@ -358,6 +358,13 @@ temp/
 /docs/reports/phase7/*
 !/docs/reports/phase7/live_workflow.json
 !/docs/publication_scope.md
+!/docs/learning/
+/docs/learning/*
+!/docs/learning/*.md
+!/docs/portfolio/
+/docs/portfolio/*
+!/docs/portfolio/CASE_STUDY.md
+!/docs/portfolio/RESUME_BULLETS.md
 
 # Temporary pytest artifacts
 .pytest_tmp*/

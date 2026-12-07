@@ -48,3 +48,6 @@ excluded. Conditional local-only synthetic-data security acceptance is unchanged
 no production-readiness claim is made. Independent operator reproduction and
 hosted CI remain unverified, not newly performed. Publication preparation and
 staging are authorized; committing and pushing still require developer approval.
+## Published Phase 10 source release — 2026-12-07
+
+The developer-approved source release was published to `main` at `33b28f8`. [GitHub Actions run 13](https://github.com/vivek-pippalla/reviewiq/actions/runs/47772819436) passed on that commit. [MIT](../LICENSE) applies to original project code. [Third-party notices](../THIRD_PARTY_NOTICES.md) identify separate terms. External model weights, uncleared training data and private artifacts remain excluded. The release scope is a conditional local synthetic demonstration. Earlier entries describe historical publication decisions.

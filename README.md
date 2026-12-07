@@ -1,12 +1,14 @@
 # ReviewIQ
 
-**Local-first Customer Voice & Support Operations Copilot**
+**Local-first Customer Review Intelligence & Support Operations Copilot**
 
 ReviewIQ helps an analyst investigate what customers said about a product and helps a support agent draft a response from approved documents. Both workflows keep the original evidence one click away. This portfolio project runs on a developer workstation with synthetic reviews, policies and tickets.
 
 ## Two journeys
 
-| Customer Voice | Support Operations |
+For a guided study path and interview practice, start with the [learning roadmap](docs/learning/00_LEARNING_ROADMAP.md). The [case study](docs/portfolio/CASE_STUDY.md) summarizes the verified release.
+
+| Review Intelligence | Support Operations |
 | --- | --- |
 | Import a review CSV and inspect accepted, duplicate and rejected rows. Queue enrichment, then index the review. Filter by product, time window, pipeline and aspect. | Upload a versioned policy or troubleshooting document, wait for extraction and approve it. Classify a ticket and retrieve applicable guidance. |
 | Ask for review counts to see typed SQL totals. Ask a supported qualitative question to see cited review text. | Inspect the exact passages included in the proposed reply. Approve or reject a revision and inspect its decision history. Finalization stays inside the application. |
@@ -71,4 +73,4 @@ The frozen Phase 8 suite recorded **48 passed, 0 failed** on synthetic fixtures.
 | Reproduce synthetic inputs and understand historical data restrictions | [Dataset card](docs/ai/DATA_CARD.md) |
 | Review decisions, acceptance and historical evidence | [ADRs](docs/architecture/ARCHITECTURE_DECISIONS.md) · [Phase status](docs/reports/PHASE_STATUS.md) · [Test report](docs/reports/TEST_REPORT.md) |
 
-The repository has no project license file. Model weights and historical review datasets require separate provenance and permission checks. Windows with Linux containers is the documented operator path. Hosting, multi-tenant isolation and production service guarantees are outside this demonstration.
+Original project code is [MIT licensed](LICENSE). External model weights and historical training data remain excluded and retain separate terms. See [third-party notices](THIRD_PARTY_NOTICES.md). The published source release passed [GitHub Actions run 13](https://github.com/vivek-pippalla/reviewiq/actions/runs/47772819436) at commit `33b28f8`. Windows with Linux containers is the documented operator path. The release remains scoped to local synthetic demonstration.

@@ -2,7 +2,7 @@
 
 **ABSA baseline:** Reuse the finalized component defined in BUILD_PLAN §13.3 and ADR NLP-014. Keep model behavior frozen; Phase 8 owns independent quality evaluation. Never use model predictions as labels. If independently adjudicated human labels are unavailable, provide the rubric and mark accuracy evaluation pending. Reopen implementation only for actual integration defects.
 
-**Project:** ReviewIQ — Customer Voice & Support Operations Copilot  
+**Project:** ReviewIQ — Customer Review Intelligence & Support Operations Copilot\
 **Master specification:** `BUILD_PLAN.md`  
 **Persistent agent instructions:** `AGENTS.md`  
 **Status and authorization:** See `PHASE_STATUS.md` for standalone ABSA completion and phase-specific approvals.

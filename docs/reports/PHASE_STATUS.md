@@ -4,7 +4,7 @@
 
 **P10C: CONDITIONALLY ACCEPTED by the developer** for a local-only, synthetic-data portfolio demonstration. The developer explicitly accepts the documented residual SQLite and libxml2 risks, incomplete high-severity reachability assessment and CPU Torch wheel-audit limitation. All advisories remain recorded in [RELEASE_ADVISORIES.json](RELEASE_ADVISORIES.json); this is not production security clearance.
 
-**P10E: conditional local demonstration acceptance.** Previously verified setup, recovery, model inference, frontend journeys, documentation and security evidence was reused. Full independent reproducibility remains **PENDING** until another operator follows the README on a separately provisioned Windows environment. Hosted CI on this uncommitted candidate, independent model-quality assessment and redistribution rights remain unverified. No production-readiness or publication claim is approved. Git review found no staged files and no whitespace errors; no commit or push occurred. See the [final release review](RELEASE_REVIEW.md#developer-decision--7-december-2026).
+**P10E: conditional local demonstration acceptance.** The original MIT-licensed source release was published at `33b28f8` and [GitHub Actions run 13](https://github.com/vivek-pippalla/reviewiq/actions/runs/47772819436) passed on that commit. Previously verified setup, recovery, inference, frontend and security evidence remains unchanged. Independent operator reproduction, independent model-quality assessment and external artifact redistribution clearance remain pending. See the [published release record](RELEASE_REVIEW.md#published-source-release--7-december-2026).
 
 ## Historical P10C pre-sign-off review — 2026-12-07
 

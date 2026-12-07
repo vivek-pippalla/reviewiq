@@ -1,4 +1,4 @@
-# ReviewIQ — Customer Voice & Support Operations Copilot
+# ReviewIQ — Customer Review Intelligence & Support Operations Copilot
 
 **Document:** Master Engineering Build Plan (`BUILD_PLAN.md`)  
 **Status:** Proposed; developer approval required before implementation  

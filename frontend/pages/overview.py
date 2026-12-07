@@ -9,7 +9,7 @@ from frontend.session import client
 
 
 def render() -> None:
-    st.title("Customer voice overview")
+    st.title("Customer Review Intelligence")
     st.write("A live view of review outcomes returned by the ReviewIQ API.")
     with client() as api:
         products = perform(

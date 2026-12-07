@@ -1,6 +1,12 @@
 # ReviewIQ release review · 6 December 2026
 
+## Published source release — 7 December 2026
+
+Commit [33b28f8](https://github.com/vivek-pippalla/reviewiq/commit/33b28f80e1823890d977258cc88b0445e7b3b48d) was published to `main`. [GitHub Actions run 13](https://github.com/vivek-pippalla/reviewiq/actions/runs/47772819436) passed backend, frontend and Compose jobs on that commit. Original project code is [MIT licensed](../../LICENSE) with [third-party notices](../../THIRD_PARTY_NOTICES.md). External weights, historical training data and private materials remain excluded. P10C and P10E retain their conditional local-only synthetic demonstration scope. Independent reproduction and human model-quality assessment remain pending. References below to an uncommitted candidate, blocked publication or unavailable hosted CI describe the review before publication.
+
 ## Developer decision — 7 December 2026
+
+This section records the decision before the source release was published. See the published release record above for current licensing and hosted CI status.
 
 The developer **explicitly accepts the documented residual SQLite, libxml2, high-severity reachability-assessment and CPU Torch wheel-audit risks solely for a local-only, synthetic-data portfolio demonstration**. P10C is **conditionally ACCEPTED** on that scope. The advisory inventory, scanner findings and limitations remain open; this decision is not a production security clearance.
 
@@ -55,8 +61,8 @@ The developer accepted phases 0–9 and P10A and authorized P10B–D together. T
 | Documentation, engineering diagrams, model/data cards and source attribution | PASS | README, operator guide, architecture, database, API, cards and linked baseline. |
 | Portfolio screenshots and reproducible walkthrough | PASS | All 18 original PNGs inspected as a contact sheet against the index. Selected images show synthetic material, cited text and decision history. No visible password or bearer token. |
 | Independent operator reproduces final README in another environment | NOT VERIFIED | P10A clean materialization and this host's isolated Compose projects are the available evidence. |
-| Independently assessed model quality / blanket redistribution clearance | NOT VERIFIED | Separate open questions. Exact historical training rows and independent labels are unavailable. The repository has no project license. |
-| Hosted CI on this exact candidate | BLOCKED | The user prohibited pushing or publishing. P9 hosted green is historical. Local workflow validation is recorded below. |
+| Independently assessed model quality / external artifact redistribution | NOT VERIFIED | Exact historical training rows and independent labels are unavailable. The original code is MIT licensed. External model and dataset terms are separate. |
+| Hosted CI on published release | PASS | [Run 13](https://github.com/vivek-pippalla/reviewiq/actions/runs/47772819436) on `33b28f8`. The pre-publication local workflow validation is recorded below. |
 | Optional hosted deployment | Outside authorized scope | Local Compose is the selected deployment. |
 | Final developer sign-off | CONDITIONAL | Developer authorized P10E and accepted the documented residual security risk for a local synthetic demonstration; independent reproduction and publication clearance remain pending. |
 
@@ -165,7 +171,7 @@ Keep the current AGENTS.md, root lifecycle scripts, explicit Windows configurati
 
 1. **COMPLETE for the local synthetic demonstration:** patched images and CPU runtime were verified; the developer explicitly accepted documented residual security risks on 2026-12-07. Advisory records remain open.
 2. **PENDING independent reproducibility:** another operator must use the README on a separately provisioned Windows environment, obtain permitted assets/caches and inspect both cited journeys before that claim is made.
-3. **PENDING publication clearance:** confirm project, legacy data/weight and model-specific redistribution terms. Human model-quality assessment and hosted CI on this candidate remain unverified. No publication is authorized.
+3. **COMPLETE for original source publication:** MIT licensing and hosted CI are recorded above. Legacy data and model artifact redistribution clearance and independent human model-quality assessment remain pending.
 
 The final expanded mypy gate included the migration files. It found two missing return annotations in the historical support migration. After annotating its two entry points, strict mypy passed **48 source files**. Migration SQL did not change. The final disposable database reported both current and head as `0009_review_index_jobs`. The authenticated browser and integration checks were performed before the annotation-only edit. No further model call was needed.
 

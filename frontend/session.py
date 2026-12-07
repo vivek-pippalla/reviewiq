@@ -57,7 +57,7 @@ def client() -> ApiClient:
 
 def login_form() -> None:
     st.title("ReviewIQ")
-    st.caption("Customer voice and support operations")
+    st.caption("Review Intelligence and support operations")
     if st.session_state.pop("reviewiq_expired_notice", False):
         st.info("Your session expired. Sign in again to continue.")
     with st.form("login_form", clear_on_submit=True):
